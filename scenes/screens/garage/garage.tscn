@@ -14,11 +14,12 @@
 [ext_resource type="PackedScene" path="res://assets/models/scenery/microphone.glb" id="m_microphone"]
 [ext_resource type="PackedScene" path="res://scenes/entities/rap/rap_player.tscn" id="rap"]
 [ext_resource type="PackedScene" path="res://scenes/screens/garage/studio_panel.tscn" id="studio"]
-[ext_resource type="PackedScene" path="res://scenes/ui/components/pick_tile.tscn" id="tile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/car_card.tscn" id="card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/text_button.tscn" id="btn"]
 
 [sub_resource type="Environment" id="day"]
 background_mode = 1
-background_color = Color(0.5, 0.75, 0.95, 1)
+background_color = Color(0.05, 0.06, 0.11, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.75, 0.82, 1, 1)
 ambient_light_energy = 0.6
@@ -122,6 +123,7 @@ omni_range = 10.0
 unique_name_in_owner = true
 transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 0.9797, 0.2004, -0.0000, -0.2004, 0.9797, 0.0000, 4.4000, 12.2000)
 environment = SubResource("day")
+v_offset = -1.1
 current = true
 fov = 52.0
 
@@ -129,6 +131,8 @@ fov = 52.0
 unique_name_in_owner = true
 transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 0.9575, 0.2883, -0.0000, -0.2883, 0.9575, 0.0000, 3.2000, 8.2000)
 environment = SubResource("night")
+h_offset = -1.0
+v_offset = -1.3
 fov = 48.0
 
 [node name="RapPlayer" parent="." instance=ExtResource("rap")]
@@ -145,37 +149,72 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_top = 36
-theme_override_constants/margin_bottom = 60
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 44
 
-[node name="Title" type="Label" parent="Ui/DayUi"]
+[node name="Head" type="VBoxContainer" parent="Ui/DayUi"]
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_colors/font_color = Color(1, 0.79, 0.16, 1)
-theme_override_constants/outline_size = 30
-theme_override_font_sizes/font_size = 150
-text = "UI_GAME_TITLE"
+mouse_filter = 2
+theme_override_constants/separation = -30
 
-[node name="CarCards" type="HBoxContainer" parent="Ui/DayUi"]
-unique_name_in_owner = true
+[node name="Title" type="Label" parent="Ui/DayUi/Head"]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_type_variation = &"Heading"
+theme_override_colors/font_color = Color(1, 0.79, 0.16, 1)
+theme_override_constants/outline_size = 26
+theme_override_font_sizes/font_size = 168
+text = "UI_GAME_TITLE"
+uppercase = true
+
+[node name="Tagline" type="Label" parent="Ui/DayUi/Head"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 44
+text = "UI_TAGLINE"
+
+[node name="QuitButton" parent="Ui/DayUi" instance=ExtResource("btn")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "UI_QUIT"
+
+[node name="Bottom" type="VBoxContainer" parent="Ui/DayUi"]
+layout_mode = 2
 size_flags_vertical = 8
 mouse_filter = 2
-theme_override_constants/separation = 330
+theme_override_constants/separation = 6
 
-[node name="Card1" parent="Ui/DayUi/CarCards" instance=ExtResource("tile")]
-custom_minimum_size = Vector2(160, 160)
+[node name="Ask" type="Label" parent="Ui/DayUi/Bottom"]
 layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 48
+text = "UI_PICK_CAR"
 
-[node name="Card2" parent="Ui/DayUi/CarCards" instance=ExtResource("tile")]
-custom_minimum_size = Vector2(160, 160)
+[node name="CarCards" type="HBoxContainer" parent="Ui/DayUi/Bottom"]
+unique_name_in_owner = true
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 36
 
-[node name="Card3" parent="Ui/DayUi/CarCards" instance=ExtResource("tile")]
-custom_minimum_size = Vector2(160, 160)
+[node name="Card1" parent="Ui/DayUi/Bottom/CarCards" instance=ExtResource("card")]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Card2" parent="Ui/DayUi/Bottom/CarCards" instance=ExtResource("card")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Card3" parent="Ui/DayUi/Bottom/CarCards" instance=ExtResource("card")]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Studio" parent="Ui" instance=ExtResource("studio")]
 unique_name_in_owner = true

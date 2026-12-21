@@ -9,9 +9,8 @@ const COLORS: Array[Color] = [
 	Color(1.0, 0.48, 0.1), Color(1.0, 0.79, 0.16), Color(0.18, 0.61, 0.9),
 	Color(0.61, 0.36, 0.9), Color(0.07, 0.63, 0.36)]
 
-## Name used by code. Never shown to the player.
+## Name used by code.
 @export var id: StringName
-@export var icon: Texture2D
 @export var rhyme: Rhyme = Rhyme.ORANGE
 ## The words, as a key in strings.csv.
 @export var text_key: String

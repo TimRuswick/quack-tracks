@@ -5,7 +5,7 @@ extends Node3D
 ## The center line.
 @export var path: Path3D
 ## Laps in a race.
-@export_range(1, 20) var laps: int = 3
+@export_range(1, 20) var laps: int = 1
 ## Grid places, first to last. Cars start on these markers.
 @export var grid: Array[Marker3D] = []
 

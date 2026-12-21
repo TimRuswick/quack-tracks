@@ -3,7 +3,7 @@ extends Node
 ## Feeds the player's stick, triggers or keys into the car above it.
 
 ## Shapes the stick: above 1 gives finer control near the center.
-@export_range(1.0, 3.0, 0.05) var stick_curve: float = 1.4
+@export_range(1.0, 3.0, 0.05) var stick_curve: float = 1.6
 
 ## Off during the countdown and after the finish.
 var enabled: bool = true

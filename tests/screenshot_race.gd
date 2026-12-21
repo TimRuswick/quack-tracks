@@ -13,6 +13,8 @@ func _ready() -> void:
 	var rap: RapTrack = RapTrack.new()
 	rap.beat = load("res://assets/data/beats/quick.tres") as BeatDef
 	rap.hook = load("res://assets/data/lyrics/hook_loaf.tres") as LyricDef
+	for line: String in ["comb", "headphones", "bread", "ice"]:
+		rap.verse.append(load("res://assets/data/lyrics/%s.tres" % line) as LyricDef)
 	_race.begin(defs[0], [defs[1], defs[2]], rap)
 	await _shot("race_lights", 50)
 	await _race.started
@@ -23,8 +25,7 @@ func _ready() -> void:
 	hud.pause_pressed.emit()
 	await _shot("race_paused", 20)
 	hud.pause_pressed.emit()
-	hud.set_laps_done(2)
-	hud.show_results(1)
+	hud.show_results(1, 58.42)
 	await _shot("race_results", 20)
 	get_tree().quit()
 

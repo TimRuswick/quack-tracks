@@ -1,81 +1,35 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/components/pick_tile.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/components/juice/button_feel.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lyrics/bread.svg" id="3"]
+[ext_resource type="Script" path="res://scripts/components/juice/button_feel.gd" id="feel"]
+[ext_resource type="Script" path="res://scripts/components/juice/punch.gd" id="punch"]
 
-[sub_resource type="StyleBoxEmpty" id="none"]
+[sub_resource type="StyleBoxFlat" id="n"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.035, 0.045, 0.085, 0.92)
 
-[sub_resource type="StyleBoxFlat" id="back"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 9
-border_color = Color(0.72, 0.72, 0.72, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="focus"]
-bg_color = Color(1, 1, 1, 1)
-draw_center = false
-border_width_left = 9
-border_width_top = 9
-border_width_right = 9
-border_width_bottom = 9
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-
-[sub_resource type="StyleBoxFlat" id="dim"]
-bg_color = Color(0.05, 0.06, 0.11, 0.62)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
+[sub_resource type="StyleBoxFlat" id="f"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.79, 0.16, 1)
 
 [node name="PickTile" type="Button"]
-custom_minimum_size = Vector2(130, 130)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_styles/normal = SubResource("none")
-theme_override_styles/hover = SubResource("none")
-theme_override_styles/pressed = SubResource("none")
-theme_override_styles/focus = SubResource("none")
+custom_minimum_size = Vector2(344, 82)
+theme_override_styles/normal = SubResource("n")
+theme_override_styles/hover = SubResource("n")
+theme_override_styles/pressed = SubResource("n")
+theme_override_styles/hover_pressed = SubResource("n")
+theme_override_styles/disabled = SubResource("n")
+theme_override_styles/focus = SubResource("f")
 action_mode = 0
 script = ExtResource("1")
-picture = ExtResource("3")
 
-[node name="Back" type="Panel" parent="."]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("back")
-
-[node name="Picture" type="TextureRect" parent="."]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.19
-anchor_top = 0.19
-anchor_right = 0.81
-anchor_bottom = 0.81
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Dim" type="Panel" parent="."]
+[node name="Fill" type="ColorRect" parent="."]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -85,23 +39,44 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("dim")
 
-[node name="Focus" type="Panel" parent="."]
+[node name="Edge" type="ColorRect" parent="."]
 unique_name_in_owner = true
-visible = false
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 8.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_left = 22.0
+offset_top = 4.0
+offset_right = -10.0
+offset_bottom = -4.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("focus")
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="Title" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 25
+autowrap_mode = 3
+
+[node name="Note" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
 
 [node name="ButtonFeel" type="Node" parent="."]
-script = ExtResource("2")
+script = ExtResource("feel")
+hover_scale = 1.03
+press_scale = 0.96

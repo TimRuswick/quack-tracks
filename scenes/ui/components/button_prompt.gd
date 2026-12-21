@@ -1,7 +1,7 @@
 @tool
 class_name ButtonPrompt
 extends HBoxContainer
-## Shows which key or pad button does something, next to a picture of what it does. Switches
+## Shows which key or pad button does something, next to what it does. Switches
 ## between keyboard and pad by itself, and lights up once the player has used it.
 
 ## The player pressed it for the first time.
@@ -15,12 +15,12 @@ static var using_pad: bool = false
 
 ## The Input Map actions this stands for. Two for left and right.
 @export var actions: Array[StringName] = [&"accelerate"]
-## What it does.
-@export var picture: Texture2D:
+## What it does, a strings.csv key.
+@export var words: String = "UI_GAS":
 	set(value):
-		picture = value
+		words = value
 		if is_node_ready():
-			(%Picture as TextureRect).texture = value
+			(%Words as Label).text = value
 ## Shown in place of a key when the action is on a pad stick.
 @export var stick_picture: Texture2D
 ## Color once it has been used.
@@ -32,7 +32,7 @@ var _shown_pad: bool = false
 
 
 func _ready() -> void:
-	(%Picture as TextureRect).texture = picture
+	(%Words as Label).text = words
 	if not Engine.is_editor_hint():
 		visibility_changed.connect(_refresh)
 	_refresh()

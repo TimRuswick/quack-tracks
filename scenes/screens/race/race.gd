@@ -46,6 +46,7 @@ var rap_track: RapTrack
 
 var _finish_order: Array[Car] = []
 var _run_id: int = 0
+var _time: float = 0.0
 var _last_wall: float = -1.0
 
 @onready var _player_driver: PlayerDriver = %PlayerDriver
@@ -65,6 +66,10 @@ func _ready() -> void:
 	rap.hook_started.connect(_set_boost.bind(true))
 	rap.hook_ended.connect(_set_boost.bind(false))
 	rap.beat_hit.connect(_on_beat_hit)
+	rap.line_started.connect(func(slot: int) -> void:
+		var is_hook: bool = slot == RapPlayer.HOOK_SLOT
+		_hud.say((rap_track.hook if is_hook else rap_track.verse[slot]).text_key, is_hook))
+	rap.hook_ended.connect(func() -> void: _hud.say(""))
 	cars[0].hit_wall.connect(_on_wall)
 	cars[0].hit_car.connect(_on_bump)
 	cars[0].surface_changed.connect(func(surface: SurfaceDef) -> void:
@@ -100,6 +105,7 @@ func restart() -> void:
 		_autopilot(car).enabled = false
 	_player_driver.enabled = false
 	place = cars.size()
+	_time = 0.0
 	camera.snap()
 	_hud.reset(place, track.laps, rap_track.hook != null)
 	state = State.COUNTDOWN
@@ -128,6 +134,9 @@ func _count_down(run: int) -> void:
 
 func _process(_delta: float) -> void:
 	_hud.set_hook(rap.hook_charge(), rap.in_hook)
+	if state == State.RACING:
+		var whole: float = track.length() * track.laps
+		_hud.set_run(absf(cars[0].forward_speed) * 3.6, _time, clampf(_progress(cars[0]).distance / whole, 0.0, 1.0))
 	var rumble: float = cars[0].surface.rumble * clampf(cars[0].speed_ratio(), 0.0, 1.0)
 	if rumble > 0.02 and state == State.RACING:
 		_shake.hold(rumble)
@@ -168,10 +177,13 @@ func _on_beat_hit(index: int) -> void:
 	_hud.bounce()
 	for car: Car in cars:
 		car.visual.nod(1.0 if rap.in_hook else (0.6 if index % 2 == 1 else 0.35))
+	# The whole world bounces to the player's track, and harder during the hook.
+	get_tree().call_group(&"beat", &"beat", index, 1.6 if rap.in_hook else 0.8)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if state == State.RACING:
+		_time += delta
 		_update_place()
 
 
@@ -193,7 +205,8 @@ func _on_lap_done(lap: int, car: Car) -> void:
 		_finish_order.append(car)
 	if car != cars[0] or state != State.RACING:
 		return
-	_hud.set_laps_done(lap)
+	_hud.set_lap(mini(lap + 1, track.laps), track.laps)
+	_hud.hide_controls()
 	if lap >= track.laps:
 		_finish()
 	elif lap == track.laps - 1:
@@ -211,7 +224,7 @@ func _finish() -> void:
 	_player_driver.process_mode = Node.PROCESS_MODE_DISABLED
 	_autopilot(cars[0]).enabled = true
 	Sfx.play(&"race_win" if place == 1 else &"race_finish")
-	_hud.show_results(place)
+	_hud.show_results(place, _time)
 	finished.emit(place)
 
 

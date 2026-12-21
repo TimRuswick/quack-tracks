@@ -2,14 +2,15 @@ class_name CarDef
 extends Resource
 ## One car and the duck that drives it. Add a new car by making a new .tres of this.
 
-## Name used by code and tests. Never shown to the player.
+## Name used by code and tests.
 @export var id: StringName
 ## The car's looks: a scene with a CarVisual at its root.
 @export var model: PackedScene
 ## The car's main color, used for its icon and position marker.
 @export var color: Color = Color.WHITE
-## Picture of the one thing this car is best at.
-@export var strength_icon: Texture2D
+## The car's name and its driver's, strings.csv keys.
+@export var name_key: String
+@export var driver_key: String
 
 @export_group("Speed")
 ## Top speed on asphalt.
@@ -33,15 +34,15 @@ extends Resource
 ## Tightest circle at crawling speed.
 @export_range(1.0, 20.0, 0.5, "suffix:m") var min_radius: float = 6.0
 ## How quickly the wheels follow the stick or keys, in full turns per second.
-@export_range(1.0, 40.0, 0.5) var steer_speed: float = 9.0
+@export_range(1.0, 40.0, 0.5) var steer_speed: float = 5.0
 ## How quickly the wheels straighten when the stick is let go.
-@export_range(1.0, 40.0, 0.5) var steer_return: float = 14.0
+@export_range(1.0, 40.0, 0.5) var steer_return: float = 8.0
 
 @export_group("Grip")
 ## How quickly sideways sliding stops, per second. Higher is more planted.
-@export_range(0.5, 30.0, 0.1) var grip: float = 10.0
+@export_range(0.5, 30.0, 0.1) var grip: float = 6.5
 ## Grip while braking in a turn. Lower slides wider.
-@export_range(0.5, 30.0, 0.1) var slide_grip: float = 4.0
+@export_range(0.5, 30.0, 0.1) var slide_grip: float = 2.9
 ## Extra turning while braking in a turn. This is what makes the slide tighter.
 @export_range(1.0, 3.0, 0.05) var slide_turn: float = 1.55
 ## Share of the normal braking used while sliding, so a slide keeps some speed.
@@ -64,3 +65,16 @@ extends Resource
 func turn_limit(speed: float) -> float:
 	var most: float = turn_rate * turn_curve.sample_baked(clampf(speed / top_speed, 0.0, 1.0))
 	return minf(most, speed / min_radius)
+
+
+## The three bars in the garage, 0 to 1. Worked out from the real values, so they never lie.
+func speed_stat() -> float:
+	return clampf(inverse_lerp(45.0, 50.5, top_speed), 0.05, 1.0)
+
+
+func pull_stat() -> float:
+	return clampf(inverse_lerp(16.0, 28.0, acceleration), 0.05, 1.0)
+
+
+func rough_stat() -> float:
+	return clampf(0.2 + rough_strength * 1.8, 0.05, 1.0)

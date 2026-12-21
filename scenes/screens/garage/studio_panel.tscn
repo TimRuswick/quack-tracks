@@ -3,8 +3,7 @@
 [ext_resource type="Script" path="res://scenes/screens/garage/studio_panel.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/pick_tile.tscn" id="tile"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/track_slot.tscn" id="slot"]
-[ext_resource type="PackedScene" path="res://scenes/ui/components/icon_button.tscn" id="btn"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/flag.svg" id="flag"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/text_button.tscn" id="btn"]
 [ext_resource type="Script" path="res://scripts/defs/lyric_def.gd" id="ldef"]
 [ext_resource type="Resource" path="res://assets/data/lyrics/comb.tres" id="l_comb"]
 [ext_resource type="Resource" path="res://assets/data/lyrics/headphones.tres" id="l_headphones"]
@@ -34,98 +33,188 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 44
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 40
 script = ExtResource("1")
 lyrics = Array[ExtResource("ldef")]([ExtResource("l_comb"), ExtResource("l_headphones"), ExtResource("l_mirror"), ExtResource("l_webbed_foot"), ExtResource("l_bread"), ExtResource("l_chain"), ExtResource("l_tail_light"), ExtResource("l_ducking"), ExtResource("l_ice"), ExtResource("l_hill"), ExtResource("l_reeds"), ExtResource("l_receipt"), ExtResource("l_wings"), ExtResource("l_microphone"), ExtResource("l_ring"), ExtResource("l_speaker"), ExtResource("l_hook_stop"), ExtResource("l_hook_wow"), ExtResource("l_hook_wheel"), ExtResource("l_hook_loaf")])
 
-[node name="BeatCards" type="VBoxContainer" parent="."]
-unique_name_in_owner = true
+[node name="Top" type="HBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-theme_override_constants/separation = 26
-
-[node name="Beat1" parent="BeatCards" instance=ExtResource("tile")]
-layout_mode = 2
-
-[node name="Beat2" parent="BeatCards" instance=ExtResource("tile")]
-layout_mode = 2
-
-[node name="Beat3" parent="BeatCards" instance=ExtResource("tile")]
-layout_mode = 2
-
-[node name="Track" type="HBoxContainer" parent="."]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_constants/separation = 52
-
-[node name="VerseSlots" type="HBoxContainer" parent="Track"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 26
-
-[node name="Slot1" parent="Track/VerseSlots" instance=ExtResource("slot")]
-layout_mode = 2
-
-[node name="Slot2" parent="Track/VerseSlots" instance=ExtResource("slot")]
-layout_mode = 2
-
-[node name="Slot3" parent="Track/VerseSlots" instance=ExtResource("slot")]
-layout_mode = 2
-
-[node name="Slot4" parent="Track/VerseSlots" instance=ExtResource("slot")]
-layout_mode = 2
-
-[node name="HookSlot" parent="Track" instance=ExtResource("slot")]
-unique_name_in_owner = true
-layout_mode = 2
-empty_color = Color(0.2, 0.85, 0.5, 0.9)
-
-[node name="GoHolder" type="VBoxContainer" parent="."]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 8
 size_flags_vertical = 0
 
-[node name="GoButton" parent="GoHolder" instance=ExtResource("btn")]
+[node name="TrackPanel" type="PanelContainer" parent="Top"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Column" type="VBoxContainer" parent="Top/TrackPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Top/TrackPanel/Column"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 52
+text = "UI_YOUR_TRACK"
+
+[node name="VerseSlots" type="VBoxContainer" parent="Top/TrackPanel/Column"]
 unique_name_in_owner = true
 layout_mode = 2
-icon = ExtResource("flag")
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Slot1" parent="Top/TrackPanel/Column/VerseSlots" instance=ExtResource("slot")]
+layout_mode = 2
+label = "1"
+
+[node name="Slot2" parent="Top/TrackPanel/Column/VerseSlots" instance=ExtResource("slot")]
+layout_mode = 2
+label = "2"
+
+[node name="Slot3" parent="Top/TrackPanel/Column/VerseSlots" instance=ExtResource("slot")]
+layout_mode = 2
+label = "3"
+
+[node name="Slot4" parent="Top/TrackPanel/Column/VerseSlots" instance=ExtResource("slot")]
+layout_mode = 2
+label = "4"
+
+[node name="HookSlot" parent="Top/TrackPanel/Column" instance=ExtResource("slot")]
+unique_name_in_owner = true
+layout_mode = 2
+label = "UI_HOOK"
+
+[node name="Space" type="Control" parent="Top/TrackPanel/Column"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="GoButton" parent="Top/TrackPanel/Column" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_RACE"
+
+[node name="Gap" type="Control" parent="Top"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="Side" type="VBoxContainer" parent="Top"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Top/Side"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 12
+text = "UI_BEAT"
+
+[node name="BeatCards" type="VBoxContainer" parent="Top/Side"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Beat1" parent="Top/Side/BeatCards" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Beat2" parent="Top/Side/BeatCards" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Beat3" parent="Top/Side/BeatCards" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Space" type="Control" parent="Top/Side"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ShuffleButton" parent="Top/Side" instance=ExtResource("btn")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(344, 64)
+layout_mode = 2
+text = "UI_SHUFFLE"
+
+[node name="BackButton" parent="Top/Side" instance=ExtResource("btn")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(344, 64)
+layout_mode = 2
+text = "UI_GARAGE"
 
 [node name="Bottom" type="VBoxContainer" parent="."]
 layout_mode = 2
 mouse_filter = 2
 size_flags_vertical = 8
-theme_override_constants/separation = 26
+theme_override_constants/separation = 8
 
-[node name="Caption" type="Label" parent="Bottom"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 62)
+[node name="Heads" type="HBoxContainer" parent="Bottom"]
 layout_mode = 2
-horizontal_alignment = 1
-vertical_alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Orange" type="Label" parent="Bottom/Heads"]
+custom_minimum_size = Vector2(344, 0)
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_colors/font_color = Color(1, 0.6, 0.28, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 30
+text = "UI_RHYME_ORANGE"
+
+[node name="Yellow" type="Label" parent="Bottom/Heads"]
+custom_minimum_size = Vector2(344, 0)
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_colors/font_color = Color(1, 0.79, 0.16, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 30
+text = "UI_RHYME_YELLOW"
+
+[node name="Blue" type="Label" parent="Bottom/Heads"]
+custom_minimum_size = Vector2(344, 0)
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_colors/font_color = Color(0.4, 0.75, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 30
+text = "UI_RHYME_BLUE"
+
+[node name="Purple" type="Label" parent="Bottom/Heads"]
+custom_minimum_size = Vector2(344, 0)
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_colors/font_color = Color(0.76, 0.58, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 30
+text = "UI_RHYME_PURPLE"
+
+[node name="Hook" type="Label" parent="Bottom/Heads"]
+custom_minimum_size = Vector2(344, 0)
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_colors/font_color = Color(0.3, 0.9, 0.58, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 30
+text = "UI_HOOK_TIP"
 
 [node name="Tiles" type="HBoxContainer" parent="Bottom"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 60
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="VerseTiles" type="GridContainer" parent="Bottom/Tiles"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/h_separation = 22
-theme_override_constants/v_separation = 22
-columns = 8
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 10
+columns = 4
 
 [node name="Tile01" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
 layout_mode = 2
@@ -179,9 +268,8 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/h_separation = 22
-theme_override_constants/v_separation = 22
-columns = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 10
 
 [node name="Hook1" parent="Bottom/Tiles/HookTiles" instance=ExtResource("tile")]
 layout_mode = 2
@@ -195,4 +283,4 @@ layout_mode = 2
 [node name="Hook4" parent="Bottom/Tiles/HookTiles" instance=ExtResource("tile")]
 layout_mode = 2
 
-[connection signal="focus_entered" from="GoHolder/GoButton" to="." method="_on_go_focused"]
+[connection signal="focus_entered" from="Top/TrackPanel/Column/GoButton" to="." method="_on_go_focused"]

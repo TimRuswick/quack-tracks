@@ -41,6 +41,13 @@ func _run() -> bool:
 	await get_tree().create_timer(1.0).timeout
 	assert(player.forward_speed > 10.0, "holding the gas through the countdown must work")
 
+	var speaker: BeatPulse = get_tree().get_first_node_in_group(&"beat") as BeatPulse
+	var rest: float = speaker.scale.y
+	await _race.rap.beat_hit
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert(speaker.scale.y > rest, "the world must bounce to the track")
+
 	await _press(&"pause")
 	assert(get_tree().paused)
 	var held: Vector3 = player.global_position

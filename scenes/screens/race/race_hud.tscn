@@ -2,106 +2,182 @@
 
 [ext_resource type="Script" path="res://scenes/screens/race/race_hud.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="pop"]
+[ext_resource type="Script" path="res://scripts/components/juice/punch.gd" id="punch"]
 [ext_resource type="Texture2D" path="res://assets/sprites/icons/feather.svg" id="feather"]
-[ext_resource type="PackedScene" path="res://scenes/ui/components/button_prompt.tscn" id="prompt"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/gas.svg" id="p_gas"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/brake.svg" id="p_brake"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/steer.svg" id="p_steer"]
-[ext_resource type="PackedScene" path="res://scenes/ui/components/icon_button.tscn" id="btn"]
-[ext_resource type="PackedScene" path="res://scenes/ui/components/position_badge.tscn" id="badge"]
-[ext_resource type="PackedScene" path="res://scenes/ui/components/lap_pips.tscn" id="pips"]
-[ext_resource type="PackedScene" path="res://scenes/ui/components/hook_ring.tscn" id="ring"]
-[ext_resource type="PackedScene" path="res://scenes/ui/components/countdown_lights.tscn" id="lights"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/play.svg" id="i_play"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/retry.svg" id="i_retry"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/garage.svg" id="i_garage"]
-[ext_resource type="Texture2D" path="res://assets/sprites/icons/night.svg" id="i_night"]
-
-[sub_resource type="StyleBoxFlat" id="controls_back"]
-content_margin_left = 32.0
-content_margin_top = 18.0
-content_margin_right = 32.0
-content_margin_bottom = 18.0
-bg_color = Color(0.05, 0.063, 0.11, 0.72)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
+[ext_resource type="PackedScene" path="res://scenes/ui/components/button_prompt.tscn" id="button_prompt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/text_button.tscn" id="text_button"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/boost_meter.tscn" id="boost_meter"]
 
 [node name="Hud" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Drive" type="MarginContainer" parent="."]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 48
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 56
 theme_override_constants/margin_bottom = 40
 
-[node name="Place" parent="Margin" instance=ExtResource("badge")]
-unique_name_in_owner = true
+[node name="TopLeft" type="VBoxContainer" parent="Drive"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = -14
 
-[node name="Laps" parent="Margin" instance=ExtResource("pips")]
+[node name="Place" type="Label" parent="Drive/TopLeft"]
 unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 132
+text = "UI_PLACE_3"
+
+[node name="PlacePunch" type="Node" parent="Drive/TopLeft/Place"]
+unique_name_in_owner = true
+script = ExtResource("punch")
+amount = 0.2
+
+[node name="Lap" type="Label" parent="Drive/TopLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 36
+text = "LAP 1/3"
+
+[node name="Top" type="VBoxContainer" parent="Drive"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Drive/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 46
+text = "0:00.00"
+horizontal_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="Drive/Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+show_percentage = false
+mouse_filter = 2
+
+[node name="BottomRight" type="HBoxContainer" parent="Drive"]
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 0
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 12
 
-[node name="Lights" parent="Margin" instance=ExtResource("lights")]
+[node name="Speed" type="Label" parent="Drive/BottomRight"]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
-size_flags_vertical = 0
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 118
+custom_minimum_size = Vector2(190, 0)
+text = "0"
+horizontal_alignment = 2
 
-[node name="HookRing" parent="Margin" instance=ExtResource("ring")]
-unique_name_in_owner = true
+[node name="Unit" type="Label" parent="Drive/BottomRight"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 34
+size_flags_vertical = 8
+text = "UI_SPEED_UNIT"
+
+[node name="Bottom" type="VBoxContainer" parent="Drive"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 6
 
-[node name="Controls" type="PanelContainer" parent="."]
+[node name="Caption" type="Label" parent="Drive/Bottom"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 46
+horizontal_alignment = 1
+
+[node name="CaptionPunch" type="Node" parent="Drive/Bottom/Caption"]
+unique_name_in_owner = true
+script = ExtResource("punch")
+amount = 0.08
+
+[node name="BoostMeter" parent="Drive/Bottom" instance=ExtResource("boost_meter")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Controls" type="PanelContainer" parent="Drive"]
 unique_name_in_owner = true
 visible = false
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_top = -160.0
-offset_bottom = -44.0
-grow_horizontal = 2
-grow_vertical = 0
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
 mouse_filter = 2
-theme_override_styles/panel = SubResource("controls_back")
 
-[node name="Row" type="HBoxContainer" parent="Controls"]
+[node name="Row" type="VBoxContainer" parent="Drive/Controls"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 64
+theme_override_constants/separation = 10
 
-[node name="Steer" parent="Controls/Row" instance=ExtResource("prompt")]
+[node name="Steer" parent="Drive/Controls/Row" instance=ExtResource("button_prompt")]
 layout_mode = 2
 actions = Array[StringName]([&"steer_left", &"steer_right"])
-picture = ExtResource("p_steer")
+words = "UI_STEER"
 
-[node name="Gas" parent="Controls/Row" instance=ExtResource("prompt")]
+[node name="Gas" parent="Drive/Controls/Row" instance=ExtResource("button_prompt")]
 layout_mode = 2
 actions = Array[StringName]([&"accelerate"])
-picture = ExtResource("p_gas")
+words = "UI_GAS"
 
-[node name="Brake" parent="Controls/Row" instance=ExtResource("prompt")]
+[node name="Brake" parent="Drive/Controls/Row" instance=ExtResource("button_prompt")]
 layout_mode = 2
 actions = Array[StringName]([&"brake"])
-picture = ExtResource("p_brake")
+words = "UI_BRAKE"
+
+[node name="Count" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_top = -170.0
+offset_bottom = -170.0
+mouse_filter = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 34
+theme_override_font_sizes/font_size = 300
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CountPunch" type="Node" parent="Count"]
+unique_name_in_owner = true
+script = ExtResource("punch")
+amount = 0.35
 
 [node name="Feathers" type="CPUParticles2D" parent="."]
 unique_name_in_owner = true
@@ -125,8 +201,9 @@ scale_amount_min = 0.5
 scale_amount_max = 1.2
 color = Color(1, 0.82, 0.25, 1)
 
-[node name="Results" type="CenterContainer" parent="."]
+[node name="Results" type="Control" parent="."]
 unique_name_in_owner = true
+process_mode = 3
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,36 +212,67 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Results"]
-layout_mode = 2
-
-[node name="PopIn" type="Node" parent="Results/Panel"]
-script = ExtResource("pop")
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 110.0
+offset_right = 730.0
+grow_vertical = 2
 
 [node name="Column" type="VBoxContainer" parent="Results/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 36
-
-[node name="ResultPlace" parent="Results/Panel/Column" instance=ExtResource("badge")]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(230, 200)
-layout_mode = 2
-
-[node name="Buttons" type="HBoxContainer" parent="Results/Panel/Column"]
-layout_mode = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 14
 alignment = 1
 
-[node name="RetryButton" parent="Results/Panel/Column/Buttons" instance=ExtResource("btn")]
+[node name="ResultPlace" type="Label" parent="Results/Panel/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+vertical_alignment = 1
+clip_text = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 190
+theme_override_constants/line_spacing = 0
+text = "UI_PLACE_1"
+
+[node name="ResultJoke" type="Label" parent="Results/Panel/Column"]
 unique_name_in_owner = true
 layout_mode = 2
-icon = ExtResource("i_retry")
+theme_type_variation = &"Note"
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 34
+text = "UI_JOKE_1"
+autowrap_mode = 3
 
-[node name="NightButton" parent="Results/Panel/Column/Buttons" instance=ExtResource("btn")]
+[node name="ResultTime" type="Label" parent="Results/Panel/Column"]
 unique_name_in_owner = true
 layout_mode = 2
-icon = ExtResource("i_night")
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 64
+text = "0:54.20"
 
-[node name="Pause" type="CenterContainer" parent="."]
+[node name="Space" type="Control" parent="Results/Panel/Column"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+
+[node name="NightButton" parent="Results/Panel/Column" instance=ExtResource("text_button")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_REMIX"
+
+[node name="RetryButton" parent="Results/Panel/Column" instance=ExtResource("text_button")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_AGAIN"
+
+[node name="ResultGarageButton" parent="Results/Panel/Column" instance=ExtResource("text_button")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_GARAGE"
+
+[node name="Pause" type="Control" parent="."]
 unique_name_in_owner = true
 process_mode = 3
 visible = false
@@ -175,26 +283,45 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Pause"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 110.0
+offset_right = 730.0
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="Pause/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="Pause/Panel/Column"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 110
+text = "UI_PAUSED"
+
+[node name="Space" type="Control" parent="Pause/Panel/Column"]
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
 
-[node name="PopIn" type="Node" parent="Pause/Panel"]
-script = ExtResource("pop")
-
-[node name="Buttons" type="HBoxContainer" parent="Pause/Panel"]
-layout_mode = 2
-theme_override_constants/separation = 28
-
-[node name="ResumeButton" parent="Pause/Panel/Buttons" instance=ExtResource("btn")]
+[node name="ResumeButton" parent="Pause/Panel/Column" instance=ExtResource("text_button")]
 unique_name_in_owner = true
 layout_mode = 2
-icon = ExtResource("i_play")
+text = "UI_RESUME"
 
-[node name="PauseRetryButton" parent="Pause/Panel/Buttons" instance=ExtResource("btn")]
+[node name="PauseRetryButton" parent="Pause/Panel/Column" instance=ExtResource("text_button")]
 unique_name_in_owner = true
 layout_mode = 2
-icon = ExtResource("i_retry")
+text = "UI_RESTART"
 
-[node name="GarageButton" parent="Pause/Panel/Buttons" instance=ExtResource("btn")]
+[node name="GarageButton" parent="Pause/Panel/Column" instance=ExtResource("text_button")]
 unique_name_in_owner = true
 layout_mode = 2
-icon = ExtResource("i_garage")
+text = "UI_GARAGE"
+
+[node name="QuitButton" parent="Pause/Panel/Column" instance=ExtResource("text_button")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "UI_QUIT"

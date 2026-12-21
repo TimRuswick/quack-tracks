@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/components/text_button.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/juice/button_feel.gd" id="feel"]
+[ext_resource type="Script" path="res://scripts/components/juice/punch.gd" id="punch"]
+
+[node name="TextButton" type="Button"]
+custom_minimum_size = Vector2(420, 68)
+action_mode = 0
+text = "UI_RACE"
+alignment = 0
+script = ExtResource("1")
+
+[node name="ButtonFeel" type="Node" parent="."]
+script = ExtResource("feel")
+hover_scale = 1.03
+press_scale = 0.96

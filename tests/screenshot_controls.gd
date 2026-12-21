@@ -6,9 +6,12 @@ extends Node
 
 func _ready() -> void:
 	get_tree().create_timer(60.0).timeout.connect(func() -> void: get_tree().quit(1))
-	await get_tree().process_frame
+	while not _game.is_warm:
+		await get_tree().process_frame
 	var garage: Garage = _game.get_node(^"%Garage")
 	garage.car_picked.emit(garage.cars[0])
+	(garage.get_node(^"%Studio/%ShuffleButton") as Button).pressed.emit()
+	(garage.get_node(^"%Studio/%GoButton") as Button).pressed.emit()
 	await _shot("controls_keys", 40)
 	var pad: InputEventJoypadMotion = InputEventJoypadMotion.new()
 	pad.axis = JOY_AXIS_TRIGGER_RIGHT

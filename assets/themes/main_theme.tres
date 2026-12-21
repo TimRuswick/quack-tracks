@@ -1,109 +1,93 @@
-[gd_resource type="Theme" load_steps=9 format=3]
+[gd_resource type="Theme" format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/nunito_variable.ttf" id="1_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/saira_condensed_semibold.ttf" id="text"]
+[ext_resource type="FontFile" path="res://assets/fonts/saira_condensed_black.ttf" id="black"]
 
-[sub_resource type="FontVariation" id="font_black"]
-base_font = ExtResource("1_font")
-variation_opentype = {
-2003265652: 900
-}
+[sub_resource type="FontVariation" id="heading"]
+base_font = ExtResource("black")
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="btn"]
-content_margin_left = 28.0
-content_margin_top = 16.0
-content_margin_right = 28.0
-content_margin_bottom = 16.0
-bg_color = Color(1.000, 0.957, 0.839, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 8
-border_color = Color(0.788, 0.725, 0.541, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.035, 0.045, 0.085, 0.72)
+skew = Vector2(0.18, 0)
 
-[sub_resource type="StyleBoxFlat" id="btn_hot"]
-content_margin_left = 28.0
-content_margin_top = 16.0
-content_margin_right = 28.0
-content_margin_bottom = 16.0
-bg_color = Color(1.000, 0.788, 0.157, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 8
-border_color = Color(0.851, 0.576, 0.039, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
+[sub_resource type="StyleBoxFlat" id="btn_focus"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.79, 0.16, 1)
+skew = Vector2(0.18, 0)
 
 [sub_resource type="StyleBoxFlat" id="btn_down"]
-content_margin_left = 28.0
-content_margin_top = 16.0
-content_margin_right = 28.0
-content_margin_bottom = 16.0
-bg_color = Color(0.851, 0.576, 0.039, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 0
-border_color = Color(0.851, 0.576, 0.039, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.62, 0.08, 1)
+skew = Vector2(0.18, 0)
 
 [sub_resource type="StyleBoxFlat" id="btn_off"]
-content_margin_left = 28.0
-content_margin_top = 16.0
-content_margin_right = 28.0
-content_margin_bottom = 16.0
-bg_color = Color(0.357, 0.376, 0.459, 1)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 8
-border_color = Color(0.267, 0.282, 0.349, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.035, 0.045, 0.085, 0.4)
+skew = Vector2(0.18, 0)
 
 [sub_resource type="StyleBoxFlat" id="panel"]
-content_margin_left = 28.0
-content_margin_top = 16.0
-content_margin_right = 28.0
-content_margin_bottom = 16.0
-bg_color = Color(0.106, 0.125, 0.200, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.051, 0.063, 0.110, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+bg_color = Color(0.035, 0.045, 0.085, 0.84)
 
-[sub_resource type="StyleBoxEmpty" id="none"]
+[sub_resource type="StyleBoxFlat" id="bar_back"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.035, 0.045, 0.085, 0.7)
+skew = Vector2(0.3, 0)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+skew = Vector2(0.3, 0)
 
 [resource]
-default_font = SubResource("font_black")
-default_font_size = 40
-Button/colors/font_color = Color(0.106, 0.125, 0.200, 1)
-Button/colors/font_hover_color = Color(0.106, 0.125, 0.200, 1)
-Button/colors/font_focus_color = Color(0.106, 0.125, 0.200, 1)
-Button/colors/font_pressed_color = Color(1.000, 0.957, 0.839, 1)
-Button/colors/font_disabled_color = Color(0.106, 0.125, 0.200, 1)
+default_font = ExtResource("text")
+default_font_size = 30
+Button/colors/font_color = Color(0.93, 0.94, 0.98, 1)
+Button/colors/font_hover_color = Color(0.035, 0.045, 0.085, 1)
+Button/colors/font_focus_color = Color(0.035, 0.045, 0.085, 1)
+Button/colors/font_pressed_color = Color(0.035, 0.045, 0.085, 1)
+Button/colors/font_hover_pressed_color = Color(0.035, 0.045, 0.085, 1)
+Button/colors/font_disabled_color = Color(0.93, 0.94, 0.98, 0.35)
+Button/fonts/font = SubResource("heading")
+Button/font_sizes/font_size = 38
 Button/styles/normal = SubResource("btn")
-Button/styles/hover = SubResource("btn_hot")
-Button/styles/focus = SubResource("none")
+Button/styles/hover = SubResource("btn_focus")
+Button/styles/focus = SubResource("btn_focus")
 Button/styles/pressed = SubResource("btn_down")
+Button/styles/hover_pressed = SubResource("btn_down")
 Button/styles/disabled = SubResource("btn_off")
-Label/colors/font_color = Color(1.000, 0.957, 0.839, 1)
-Label/colors/font_outline_color = Color(0.051, 0.063, 0.110, 1)
-Label/constants/outline_size = 12
+Heading/base_type = &"Label"
+Heading/fonts/font = SubResource("heading")
+Heading/font_sizes/font_size = 44
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0.035, 0.045, 0.085, 1)
+Label/constants/outline_size = 0
+Note/base_type = &"Label"
+Note/colors/font_color = Color(0.68, 0.72, 0.84, 1)
+Note/font_sizes/font_size = 24
 PanelContainer/styles/panel = SubResource("panel")
+ProgressBar/styles/background = SubResource("bar_back")
+ProgressBar/styles/fill = SubResource("bar_fill")

@@ -12,7 +12,7 @@ extends Node3D
 
 @export_group("Motion")
 ## Lean at full steering and top speed.
-@export_range(0.0, 20.0, 0.5, "suffix:°") var lean: float = 5.0
+@export_range(0.0, 20.0, 0.5, "suffix:°") var lean: float = 7.5
 ## Nose dive under braking and lift under gas.
 @export_range(0.0, 10.0, 0.5, "suffix:°") var pitch: float = 2.0
 ## How far the front wheels turn.

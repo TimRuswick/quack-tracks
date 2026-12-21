@@ -1,7 +1,7 @@
 @tool
 class_name TrackSlot
 extends Control
-## One place in a track. Empty shows a faint outline, filled shows the lyric's picture and color.
+## One line of the track being written: its number and its words, or a blank to fill in.
 
 ## The line in this place, or nothing.
 @export var lyric: LyricDef:
@@ -12,33 +12,38 @@ extends Control
 			_refresh()
 			if filled and not Engine.is_editor_hint():
 				(%Punch as Punch).play()
-## Color of the outline while empty.
-@export var empty_color: Color = Color(1.0, 0.96, 0.84, 0.5):
+## What stands in front of the line.
+@export var label: String = "1":
 	set(value):
-		empty_color = value
+		label = value
 		if is_node_ready():
 			_refresh()
-## Whether to show the link that marks a rhyme with the place to the left.
+## Whether this line rhymes with the one above it.
 @export var rhymes: bool = false:
 	set(value):
 		rhymes = value
 		if is_node_ready():
-			(%Link as Control).visible = value
+			_refresh()
+@export var blank_color: Color = Color(1.0, 1.0, 1.0, 0.28)
+@export var spoken_color: Color = Color(1.0, 0.79, 0.16)
 
 
 func _ready() -> void:
-	(%Link as Control).visible = rhymes
 	_refresh()
 
 
 func _refresh() -> void:
-	(%Back as Control).visible = lyric != null
-	(%Outline as Control).self_modulate = empty_color
-	(%Outline as Control).visible = lyric == null
-	(%Picture as TextureRect).texture = lyric.icon if lyric != null else null
-	if lyric != null:
-		(%Back as Control).self_modulate = lyric.color()
-		(%Link as Control).self_modulate = lyric.color()
+	(%Number as Label).text = label
+	(%Words as Label).text = lyric.text_key if lyric != null else "UI_BLANK"
+	(%Words as Label).self_modulate = Color.WHITE if lyric != null else blank_color
+	(%Edge as ColorRect).color = lyric.color() if lyric != null else blank_color
+	(%Rhyme as Control).visible = rhymes
+	(%Rhyme as Label).self_modulate = lyric.color() if lyric != null else blank_color
+
+
+## Lights the line up while it is being rapped.
+func set_spoken(on: bool) -> void:
+	(%Words as Label).self_modulate = spoken_color if on else (Color.WHITE if lyric != null else blank_color)
 
 
 ## Bounces when its line is rapped, when it rhymes, or to say "this is full".

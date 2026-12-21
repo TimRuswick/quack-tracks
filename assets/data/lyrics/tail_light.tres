@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="LyricDef" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="LyricDef" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/defs/lyric_def.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lyrics/tail_light.svg" id="2"]
 [ext_resource type="AudioStream" path="res://assets/audio/voice/slow_heavy/tail_light.ogg" id="slow_heavy"]
 [ext_resource type="AudioStream" path="res://assets/audio/voice/middle/tail_light.ogg" id="middle"]
 [ext_resource type="AudioStream" path="res://assets/audio/voice/quick/tail_light.ogg" id="quick"]
@@ -9,7 +8,6 @@
 [resource]
 script = ExtResource("1")
 id = &"tail_light"
-icon = ExtResource("2")
 rhyme = 1
 text_key = "LYRIC_TAIL_LIGHT"
 voices = Dictionary[StringName, AudioStream]({

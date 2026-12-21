@@ -1,11 +1,13 @@
 class_name Garage
 extends Node3D
-## The garage. By day it's where you pick a car, by night it's the studio. Same place, other light.
+## The garage. With the lights on it's where you pick a car, with them off it's the studio.
 
-## A car was picked in the morning.
+## A car was picked.
 signal car_picked(def: CarDef)
 ## The track is finished and the player wants to race with it.
 signal track_ready(track: RapTrack)
+## The player left the studio to pick another car.
+signal back_chosen
 
 const VERSE_LINES: int = 4
 
@@ -40,23 +42,25 @@ func _ready() -> void:
 		var visual: CarVisual = cars[i].model.instantiate() as CarVisual
 		stands[i].add_child(visual)
 		_visuals.append(visual)
-		var card: PickTile = %CarCards.get_child(i) as PickTile
-		card.picture = cars[i].strength_icon
-		card.color = cars[i].color
+		var card: CarCard = %CarCards.get_child(i) as CarCard
+		card.def = cars[i]
 		card.focus_entered.connect(_look_at.bind(i))
 		card.pressed.connect(func() -> void: car_picked.emit(cars[i]))
 	_night_ui.setup(beats, rap)
 	_night_ui.done.connect(func(track: RapTrack) -> void: track_ready.emit(track))
+	_night_ui.back_chosen.connect(func() -> void: back_chosen.emit())
+	(%QuitButton as Button).pressed.connect(func() -> void: get_tree().quit())
 	_night_ui.reacted.connect(func(power: float) -> void: _singer.nod(power))
 	rap.beat_hit.connect(func(index: int) -> void:
 		if _singer != null:
 			_singer.nod(0.7 if index % 2 == 1 else 0.4))
 
 
-## The morning: three cars to choose from.
+## Three cars to choose from.
 func show_day() -> void:
 	_set_night(false)
 	rap.stop()
+	_singer = null
 	for visual: CarVisual in _visuals:
 		visual.show()
 	(%CarCards.get_child(_looking_at) as Control).grab_focus()

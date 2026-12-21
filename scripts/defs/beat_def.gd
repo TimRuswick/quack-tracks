@@ -2,9 +2,10 @@ class_name BeatDef
 extends Resource
 ## One backing beat: an 8-bar loop of 4 verse bars, 2 hook bars and 2 beat bars.
 
-## Name used by code, and the folder its voice files are in. Never shown to the player.
+## Name used by code, and the folder its voice files are in.
 @export var id: StringName
-@export var icon: Texture2D
+## Name shown in the studio, a strings.csv key.
+@export var name_key: String
 @export var color: Color = Color.WHITE
 ## The loop. Must be exactly 8 bars at this tempo.
 @export var stream: AudioStream

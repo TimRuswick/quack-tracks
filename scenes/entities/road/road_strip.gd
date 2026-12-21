@@ -48,6 +48,11 @@ extends SurfaceBody
 		_queue()
 
 @export_group("Look")
+## Off for thin walls, which would otherwise draw stripes of shadow on themselves.
+@export var casts_shadow: bool = true:
+	set(value):
+		casts_shadow = value
+		_queue()
 @export var material: Material:
 	set(value):
 		material = value
@@ -71,6 +76,8 @@ func _queue() -> void:
 func rebuild() -> void:
 	_queued = false
 	var mesh_node: MeshInstance3D = %Mesh
+	mesh_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if casts_shadow \
+			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var shape_node: CollisionShape3D = %Shape
 	if path == null or path.curve == null or path.curve.point_count < 2:
 		mesh_node.mesh = null
