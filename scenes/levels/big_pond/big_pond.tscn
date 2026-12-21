@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/levels/track.gd" id="track"]
+[ext_resource type="PackedScene" path="res://scenes/levels/big_pond/big_pond_scenery.tscn" id="scenery"]
 [ext_resource type="Script" path="res://scenes/entities/surface/surface_body.gd" id="surf"]
 [ext_resource type="PackedScene" path="res://scenes/entities/road/road_strip.tscn" id="strip"]
 [ext_resource type="Resource" path="res://assets/data/surfaces/asphalt.tres" id="s_asphalt"]
@@ -102,6 +103,8 @@ shape = SubResource("ground_shape")
 
 [node name="Mesh" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("ground_mesh")
+
+[node name="Scenery" parent="." instance=ExtResource("scenery")]
 
 [node name="Pond" type="Node3D" parent="."]
 

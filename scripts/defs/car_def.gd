@@ -8,6 +8,8 @@ extends Resource
 @export var model: PackedScene
 ## The car's main color, used for its icon and position marker.
 @export var color: Color = Color.WHITE
+## Picture of the one thing this car is best at.
+@export var strength_icon: Texture2D
 
 @export_group("Speed")
 ## Top speed on asphalt.

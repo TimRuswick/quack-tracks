@@ -21,6 +21,9 @@ const SLOTS: int = 5
 ## A line that couldn't start on time is skipped if it is later than this.
 @export_range(0.05, 1.0, 0.05, "suffix:s") var latest_start: float = 0.3
 
+## Off keeps the lines quiet, so the studio can play single lines over the beat.
+@export var play_lines: bool = true
+
 var track: RapTrack
 ## True while the hook is being heard.
 var in_hook: bool = false
@@ -29,6 +32,8 @@ var _loops: int = 0
 var _last_position: float = 0.0
 var _next_line: int = 0
 var _last_beat: int = -1
+var _preview: LyricDef
+var _preview_at: float = 0.0
 
 @onready var _beat: AudioStreamPlayer = %Beat
 @onready var _voices: Array[AudioStreamPlayer] = [%VoiceA, %VoiceB]
@@ -50,6 +55,7 @@ func play(new_track: RapTrack) -> void:
 	_last_position = 0.0
 	_next_line = 0
 	_last_beat = -1
+	_preview = null
 	set_process(true)
 
 
@@ -61,6 +67,22 @@ func stop() -> void:
 	if in_hook:
 		in_hook = false
 		hook_ended.emit()
+
+
+## Says one line, starting on the next beat of the bar.
+func preview(lyric: LyricDef) -> void:
+	for voice: AudioStreamPlayer in _voices:
+		voice.stop()
+	_preview = lyric
+	var beat_length: float = track.beat.bar_length() / 4.0
+	_preview_at = ceilf((_mixed() + LEAD) / beat_length) * beat_length - LEAD
+
+
+## Drops a line that preview() is about to say, or is saying.
+func stop_preview() -> void:
+	_preview = null
+	for voice: AudioStreamPlayer in _voices:
+		voice.stop()
 
 
 func is_playing() -> bool:
@@ -98,6 +120,11 @@ func _process(_delta: float) -> void:
 	else:
 		_last_position = maxf(now, _last_position)
 	_start_lines()
+	if _preview != null and _mixed() >= _preview_at:
+		var voice: AudioStreamPlayer = _voices[0]
+		voice.stream = _preview.voices[track.beat.id]
+		voice.play(_mixed() - _preview_at)
+		_preview = null
 
 	var bar_length: float = track.beat.bar_length()
 	var heard: float = _heard()
@@ -124,7 +151,7 @@ func _start_lines() -> void:
 	_next_line += 1
 	var lyric: LyricDef = track.hook if slot == HOOK_SLOT else \
 			(track.verse[slot] if slot < track.verse.size() else null)
-	if lyric == null or late > latest_start:
+	if not play_lines or lyric == null or late > latest_start:
 		return
 	var voice: AudioStreamPlayer = _voices[_next_line % _voices.size()]
 	voice.stream = lyric.voices[track.beat.id]
