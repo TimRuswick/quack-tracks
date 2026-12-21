@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/race/race.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/levels/big_pond/big_pond.tscn" id="track"]
+[ext_resource type="PackedScene" path="res://scenes/entities/car/car.tscn" id="car"]
+[ext_resource type="Script" path="res://scripts/components/driving/track_progress.gd" id="progress"]
+[ext_resource type="Script" path="res://scripts/components/driving/rival_driver.gd" id="auto"]
+[ext_resource type="Script" path="res://scripts/components/driving/player_driver.gd" id="player"]
+[ext_resource type="Script" path="res://scenes/entities/camera/chase_camera.gd" id="cam"]
+[ext_resource type="Script" path="res://scripts/components/juice/screen_shake.gd" id="shake"]
+[ext_resource type="PackedScene" path="res://scenes/screens/race/race_hud.tscn" id="hud"]
+[ext_resource type="Resource" path="res://assets/data/cars/breadwinner.tres" id="c2"]
+[ext_resource type="Resource" path="res://assets/data/cars/puddle_jumper.tres" id="c3"]
+
+[node name="Race" type="Node3D" node_paths=PackedStringArray("track", "cars", "camera")]
+script = ExtResource("1")
+track = NodePath("Track")
+cars = [NodePath("Player"), NodePath("RivalA"), NodePath("RivalB")]
+camera = NodePath("Camera")
+
+[node name="Track" parent="." instance=ExtResource("track")]
+
+[node name="Player" parent="." instance=ExtResource("car")]
+ignore_hit_pause = true
+
+[node name="Progress" type="Node" parent="Player" node_paths=PackedStringArray("track")]
+script = ExtResource("progress")
+track = NodePath("../../Track")
+
+[node name="Autopilot" type="Node" parent="Player" node_paths=PackedStringArray("progress")]
+script = ExtResource("auto")
+progress = NodePath("../Progress")
+skill = 0.95
+lane = 0
+
+[node name="PlayerDriver" type="Node" parent="Player"]
+unique_name_in_owner = true
+script = ExtResource("player")
+
+[node name="RivalA" parent="." instance=ExtResource("car")]
+def = ExtResource("c2")
+
+[node name="Progress" type="Node" parent="RivalA" node_paths=PackedStringArray("track")]
+script = ExtResource("progress")
+track = NodePath("../../Track")
+
+[node name="Autopilot" type="Node" parent="RivalA" node_paths=PackedStringArray("progress")]
+script = ExtResource("auto")
+progress = NodePath("../Progress")
+skill = 0.94
+lane = -1.6
+
+[node name="RivalB" parent="." instance=ExtResource("car")]
+def = ExtResource("c3")
+
+[node name="Progress" type="Node" parent="RivalB" node_paths=PackedStringArray("track")]
+script = ExtResource("progress")
+track = NodePath("../../Track")
+
+[node name="Autopilot" type="Node" parent="RivalB" node_paths=PackedStringArray("progress")]
+script = ExtResource("auto")
+progress = NodePath("../Progress")
+skill = 0.89
+lane = 1.8
+
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("car")]
+unique_name_in_owner = true
+current = true
+far = 1200.0
+script = ExtResource("cam")
+car = NodePath("../Player")
+
+[node name="Shake" type="Node" parent="Camera"]
+unique_name_in_owner = true
+script = ExtResource("shake")
+
+[node name="Hud" parent="." instance=ExtResource("hud")]
+unique_name_in_owner = true

@@ -1,0 +1,180 @@
+class_name Race
+extends Node3D
+## The race screen: countdown, laps, positions, finish and pause.
+## The player starts at the back of the grid and has to pass both rivals.
+
+## The player chose to go on to the night after finishing.
+signal night_chosen
+## The player chose to leave for the garage from the pause menu.
+signal garage_chosen
+## The race started or restarted. Fires when the lights turn green.
+signal started
+## The player crossed the line after the last lap.
+signal finished(place: int)
+
+enum State { IDLE, COUNTDOWN, RACING, FINISHED }
+
+@export var track: Track
+## Car for each racer. The player's is first.
+@export var cars: Array[Car] = []
+@export var camera: ChaseCamera
+
+@export_group("Countdown")
+## Time between lamps. Gameplay reason: the player needs a rhythm to time the start.
+@export_range(0.1, 1.5, 0.05, "suffix:s") var lamp_time: float = 0.55
+## How long the green lamps stay up. The race is already running by then.
+@export_range(0.0, 2.0, 0.05, "suffix:s") var green_time: float = 0.6
+
+var state: State = State.IDLE
+## The player's current position, 1 is first.
+var place: int = 3
+
+var _finish_order: Array[Car] = []
+var _run_id: int = 0
+
+@onready var _player_driver: PlayerDriver = %PlayerDriver
+@onready var _hud: RaceHud = %Hud
+
+
+func _ready() -> void:
+	for car: Car in cars:
+		_progress(car).lap_done.connect(_on_lap_done.bind(car))
+	_hud.night_pressed.connect(func() -> void: night_chosen.emit())
+	_hud.retry_pressed.connect(restart)
+	_hud.garage_pressed.connect(_on_garage_pressed)
+	_hud.resume_pressed.connect(func() -> void: _set_paused(false))
+	_hud.pause_pressed.connect(_on_pause_pressed)
+
+
+## Puts a car def on each car, the player's first, and starts the countdown.
+func begin(player_def: CarDef, rival_defs: Array[CarDef]) -> void:
+	cars[0].def = player_def
+	for i: int in rival_defs.size():
+		cars[i + 1].def = rival_defs[i]
+	restart()
+
+
+func restart() -> void:
+	_set_paused(false)
+	_finish_order.clear()
+	_run_id += 1
+	for i: int in cars.size():
+		var car: Car = cars[i]
+		car.boosting = false
+		car.place(track.grid[wrapi(i - 1, 0, track.grid.size())].global_transform)
+		_progress(car).restart()
+		_autopilot(car).plan()
+		_autopilot(car).enabled = false
+	_player_driver.enabled = false
+	place = cars.size()
+	camera.snap()
+	_hud.reset(place, track.laps)
+	state = State.COUNTDOWN
+	_count_down(_run_id)
+
+
+func _count_down(run: int) -> void:
+	for lit: int in range(1, 4):
+		_hud.countdown(lit, false)
+		Sfx.play(&"race_count")
+		await get_tree().create_timer(lamp_time, false).timeout
+		if run != _run_id:
+			return
+	_hud.countdown(3, true)
+	Sfx.play(&"race_go")
+	state = State.RACING
+	_player_driver.enabled = true
+	for i: int in range(1, cars.size()):
+		_autopilot(cars[i]).enabled = true
+	started.emit()
+	await get_tree().create_timer(green_time, false).timeout
+	if run == _run_id:
+		_hud.hide_countdown()
+
+
+func _physics_process(_delta: float) -> void:
+	if state == State.RACING:
+		_update_place()
+
+
+func _update_place() -> void:
+	var now: int = 1
+	var mine: float = _progress(cars[0]).distance
+	for i: int in range(1, cars.size()):
+		if _finish_order.has(cars[i]) or _progress(cars[i]).distance > mine:
+			now += 1
+	if now != place:
+		if now < place:
+			Sfx.play(&"race_overtake")
+		place = now
+		_hud.set_place(place)
+
+
+func _on_lap_done(lap: int, car: Car) -> void:
+	if lap >= track.laps and not _finish_order.has(car):
+		_finish_order.append(car)
+	if car != cars[0] or state != State.RACING:
+		return
+	_hud.set_laps_done(lap)
+	if lap >= track.laps:
+		_finish()
+	elif lap == track.laps - 1:
+		Sfx.play(&"race_final_lap")
+	else:
+		Sfx.play(&"race_lap")
+
+
+func _finish() -> void:
+	state = State.FINISHED
+	place = _finish_order.find(cars[0]) + 1
+	# The autopilot takes the wheel, so the car rolls on behind the results.
+	_player_driver.enabled = false
+	_player_driver.process_mode = Node.PROCESS_MODE_DISABLED
+	_autopilot(cars[0]).enabled = true
+	Sfx.play(&"race_win" if place == 1 else &"race_finish")
+	_hud.show_results(place)
+	finished.emit(place)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	if event.is_action_pressed(&"reset_car") and state == State.RACING:
+		_progress(cars[0]).back_on_track()
+		camera.snap()
+		Sfx.play(&"car_reset")
+
+
+func _on_pause_pressed() -> void:
+	if state == State.COUNTDOWN or state == State.RACING:
+		_set_paused(not get_tree().paused)
+
+
+func _set_paused(paused: bool) -> void:
+	get_tree().paused = paused
+	_hud.show_pause(paused)
+	if state != State.FINISHED:
+		_player_driver.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _on_garage_pressed() -> void:
+	_set_paused(false)
+	stop()
+	garage_chosen.emit()
+
+
+## Freezes the race when its screen is hidden.
+func stop() -> void:
+	_run_id += 1
+	state = State.IDLE
+	_player_driver.enabled = false
+	for car: Car in cars:
+		_autopilot(car).enabled = false
+
+
+func _progress(car: Car) -> TrackProgress:
+	return car.get_node(^"Progress") as TrackProgress
+
+
+func _autopilot(car: Car) -> RivalDriver:
+	return car.get_node(^"Autopilot") as RivalDriver

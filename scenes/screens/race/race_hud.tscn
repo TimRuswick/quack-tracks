@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/race/race_hud.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="pop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/icon_button.tscn" id="btn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/position_badge.tscn" id="badge"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/lap_pips.tscn" id="pips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/countdown_lights.tscn" id="lights"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/play.svg" id="i_play"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/retry.svg" id="i_retry"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/garage.svg" id="i_garage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/night.svg" id="i_night"]
+
+[node name="Hud" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 40
+
+[node name="Place" parent="Margin" instance=ExtResource("badge")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="Laps" parent="Margin" instance=ExtResource("pips")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Lights" parent="Margin" instance=ExtResource("lights")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Results" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Results"]
+layout_mode = 2
+
+[node name="PopIn" type="Node" parent="Results/Panel"]
+script = ExtResource("pop")
+
+[node name="Column" type="VBoxContainer" parent="Results/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="ResultPlace" parent="Results/Panel/Column" instance=ExtResource("badge")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 200)
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Results/Panel/Column"]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="RetryButton" parent="Results/Panel/Column/Buttons" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("i_retry")
+
+[node name="NightButton" parent="Results/Panel/Column/Buttons" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("i_night")
+
+[node name="Pause" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Pause"]
+layout_mode = 2
+
+[node name="PopIn" type="Node" parent="Pause/Panel"]
+script = ExtResource("pop")
+
+[node name="Buttons" type="HBoxContainer" parent="Pause/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="ResumeButton" parent="Pause/Panel/Buttons" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("i_play")
+
+[node name="PauseRetryButton" parent="Pause/Panel/Buttons" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("i_retry")
+
+[node name="GarageButton" parent="Pause/Panel/Buttons" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("i_garage")

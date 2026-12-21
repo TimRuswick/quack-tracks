@@ -18,7 +18,12 @@ extends Node
 ## Share of the brakes it plans with. Lower brakes earlier.
 @export_range(0.1, 1.0, 0.05) var brake_plan: float = 0.7
 
-var enabled: bool = true
+## Off hands the car to another driver. Turning it off lets go of the controls once.
+var enabled: bool = true:
+	set(value):
+		enabled = value
+		if not value and is_node_ready():
+			_let_go()
 
 var _plan: PackedFloat32Array = PackedFloat32Array()
 var _step: float = 1.0
@@ -50,9 +55,6 @@ func _corner_speed(radius: float) -> float:
 
 func _physics_process(_delta: float) -> void:
 	if not enabled or _plan.is_empty():
-		_car.throttle = 0.0
-		_car.brake = 0.0
-		_car.steer = 0.0
 		return
 	var here: float = progress.distance
 	var speed: float = maxf(_car.forward_speed, 1.0)
@@ -66,3 +68,9 @@ func _physics_process(_delta: float) -> void:
 	var want: float = _plan[int(fposmod(here + speed * 0.05, progress.track.length()) / _step) % _plan.size()]
 	_car.throttle = 1.0 if speed < want else 0.0
 	_car.brake = clampf((speed - want) / 4.0, 0.0, 1.0) if speed > want + 0.5 else 0.0
+
+
+func _let_go() -> void:
+	_car.throttle = 0.0
+	_car.brake = 0.0
+	_car.steer = 0.0

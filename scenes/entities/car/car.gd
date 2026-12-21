@@ -5,6 +5,8 @@ extends CharacterBody3D
 
 ## The car touched a wall. strength is 0 to 1.
 signal hit_wall(strength: float)
+## The car touched another car. strength is 0 to 1.
+signal hit_car(strength: float)
 ## The car drove onto a different surface.
 signal surface_changed(surface: SurfaceDef)
 signal slide_changed(sliding: bool)
@@ -181,9 +183,33 @@ func _move(delta: float, speed_up: float) -> void:
 		var normal: Vector3 = hit.get_normal()
 		if absf(normal.y) > 0.5:
 			continue
+		var other: Car = hit.get_collider() as Car
+		if other != null:
+			flat = _bump(other, flat, normal)
+			forward_speed = flat.dot(ahead)
+			side_speed = flat.dot(right)
+			continue
 		var into: float = -flat.dot(normal)
 		if into > 0.5:
 			flat += normal * into
 			forward_speed = flat.dot(ahead)
 			side_speed = flat.dot(right)
 			hit_wall.emit(clampf(into / full_hit_speed, 0.0, 1.0))
+
+
+## Two cars share the push between them, so a touch costs both a little and neither a lot.
+func _bump(other: Car, flat: Vector3, normal: Vector3) -> Vector3:
+	var theirs: Vector3 = -other.global_basis.z * other.forward_speed + other.global_basis.x * other.side_speed
+	var into: float = (theirs - flat).dot(normal)
+	if into <= 0.0:
+		return flat
+	var share: Vector3 = normal * into * 0.5
+	other.push(-share)
+	hit_car.emit(clampf(into / full_hit_speed, 0.0, 1.0))
+	return flat + share
+
+
+## Adds a sudden change of speed, in m/s.
+func push(change: Vector3) -> void:
+	forward_speed += change.dot(-global_basis.z)
+	side_speed += change.dot(global_basis.x)
