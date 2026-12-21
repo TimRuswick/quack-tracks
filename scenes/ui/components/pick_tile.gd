@@ -14,10 +14,10 @@ extends Button
 	set(value):
 		color = value
 		_refresh()
-## On when this tile is the current choice or already in the track.
-@export var chosen: bool = false:
+## Dark while on: a lyric that is already in the track, or a beat that isn't playing.
+@export var dimmed: bool = false:
 	set(value):
-		chosen = value
+		dimmed = value
 		_refresh()
 
 
@@ -34,5 +34,5 @@ func _refresh() -> void:
 		return
 	(%Picture as TextureRect).texture = picture
 	(%Back as Panel).self_modulate = color
-	(%Chosen as Control).visible = chosen
+	(%Dim as Control).visible = dimmed
 	(%Focus as Control).visible = has_focus()

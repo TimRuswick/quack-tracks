@@ -5,12 +5,7 @@ const DIR: String = "res://assets/data/cars"
 
 
 func _ready() -> void:
-	if _run():
-		print("test_cars PASSED")
-		get_tree().quit()
-	else:
-		print("test_cars FAILED")
-		get_tree().quit(1)
+	TestEnd.finish(self, "test_cars", _run())
 
 
 func _run() -> bool:

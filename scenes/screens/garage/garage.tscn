@@ -101,6 +101,8 @@ transform = Transform3D(0.9692, -0.1882, 0.1591, 0.0000, 0.6457, 0.7636, -0.2464
 light_color = Color(1, 0.86, 0.6, 1)
 light_energy = 9.0
 shadow_enabled = true
+shadow_bias = 0.12
+shadow_normal_bias = 3.0
 spot_range = 16.0
 spot_angle = 34.0
 

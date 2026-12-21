@@ -124,9 +124,9 @@ func _refresh() -> void:
 		_verse_slots[i].rhymes = _rhymes_with_left(i)
 	_hook_slot.lyric = _track.hook
 	for lyric: LyricDef in _tiles:
-		_tiles[lyric].chosen = lyric == _track.hook or _track.verse.has(lyric)
+		_tiles[lyric].dimmed = lyric == _track.hook or _track.verse.has(lyric)
 	for i: int in _beats.size():
-		(%BeatCards.get_child(i) as PickTile).chosen = _track.beat == _beats[i]
+		(%BeatCards.get_child(i) as PickTile).dimmed = _track.beat != _beats[i]
 	var complete: bool = _track.is_complete()
 	# Hidden by color, not visibility, so the layout never jumps.
 	_go.disabled = not complete

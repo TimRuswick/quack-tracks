@@ -13,3 +13,4 @@ drag = 2.2
 is_rough = true
 spray = 1.0
 enter_sound = &"car_splash"
+rumble = 0.1

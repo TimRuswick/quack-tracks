@@ -23,6 +23,10 @@ func _ready() -> void:
 	_to_day()
 
 
+func _input(event: InputEvent) -> void:
+	ButtonPrompt.note(event)
+
+
 func _to_day() -> void:
 	_show_garage(true)
 	_garage.show_day()

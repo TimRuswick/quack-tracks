@@ -11,13 +11,8 @@ func _ready() -> void:
 		print("test_race FAILED: timed out")
 		get_tree().quit(1))
 	var passed: Variant = await _run()
-	await _quiet()
-	if passed == true:
-		print("test_race PASSED")
-		get_tree().quit()
-	else:
-		print("test_race FAILED")
-		get_tree().quit(1)
+	_race.stop()
+	TestEnd.finish(self, "test_race", passed)
 
 
 func _press(action: StringName) -> void:
@@ -77,8 +72,3 @@ func _run() -> bool:
 
 
 ## Stops the music and gives the audio thread time to let go of it before quitting.
-func _quiet() -> void:
-	_race.stop()
-	for i: int in 6:
-		OS.delay_msec(20)
-		await get_tree().process_frame

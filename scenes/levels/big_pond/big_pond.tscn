@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/entities/road/road_strip.tscn" id="strip"]
 [ext_resource type="Resource" path="res://assets/data/surfaces/asphalt.tres" id="s_asphalt"]
 [ext_resource type="Resource" path="res://assets/data/surfaces/mud.tres" id="s_mud"]
+[ext_resource type="Resource" path="res://assets/data/surfaces/kerb.tres" id="s_kerb"]
 [ext_resource type="Resource" path="res://assets/data/surfaces/water.tres" id="s_water"]
 [ext_resource type="Resource" path="res://assets/data/surfaces/grass.tres" id="s_grass"]
 [ext_resource type="Material" path="res://assets/materials/asphalt.tres" id="m_asphalt"]
@@ -210,7 +211,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner01Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -221,7 +222,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner02Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -232,7 +233,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner02Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -243,7 +244,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner03Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -254,7 +255,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner03Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -265,7 +266,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner04Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -276,7 +277,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner04Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -287,7 +288,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner05Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -298,7 +299,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner05Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -309,7 +310,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner06Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -320,7 +321,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner06Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -331,7 +332,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner07Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -342,7 +343,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner07Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -353,7 +354,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner08Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -364,7 +365,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner08Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -375,7 +376,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner09Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -386,7 +387,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner09Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -397,7 +398,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner10Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -408,7 +409,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner10Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -419,7 +420,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner11Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -430,7 +431,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner11Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -441,7 +442,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner12Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -452,7 +453,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner12Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -463,7 +464,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner13Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -474,7 +475,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner13Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -485,7 +486,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner14Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -496,7 +497,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner14Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -507,7 +508,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner15Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -518,7 +519,7 @@ right = -7.00
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Corner15Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
 path = NodePath("../../Path")
@@ -529,7 +530,7 @@ right = 8.30
 lift = 0.06
 step = 1.5
 material = ExtResource("m_kerb")
-surface = ExtResource("s_asphalt")
+surface = ExtResource("s_kerb")
 
 [node name="Barriers" type="Node3D" parent="."]
 

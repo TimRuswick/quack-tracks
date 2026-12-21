@@ -48,6 +48,12 @@ func play(id: StringName, pitch: float = 1.0, volume_db: float = 0.0) -> void:
 	_started[index] = Time.get_ticks_usec()
 
 
+## Silences everything at once.
+func stop_all() -> void:
+	for voice: AudioStreamPlayer in _voices:
+		voice.stop()
+
+
 ## A free voice, or the one that has been playing longest.
 func _pick_voice() -> int:
 	var oldest: int = 0

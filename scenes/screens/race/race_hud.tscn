@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" path="res://scenes/screens/race/race_hud.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/components/juice/pop_in.gd" id="pop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/feather.svg" id="feather"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/button_prompt.tscn" id="prompt"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/gas.svg" id="p_gas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/brake.svg" id="p_brake"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/steer.svg" id="p_steer"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/icon_button.tscn" id="btn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/position_badge.tscn" id="badge"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/lap_pips.tscn" id="pips"]
@@ -11,6 +16,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/icons/retry.svg" id="i_retry"]
 [ext_resource type="Texture2D" path="res://assets/sprites/icons/garage.svg" id="i_garage"]
 [ext_resource type="Texture2D" path="res://assets/sprites/icons/night.svg" id="i_night"]
+
+[sub_resource type="StyleBoxFlat" id="controls_back"]
+content_margin_left = 32.0
+content_margin_top = 18.0
+content_margin_right = 32.0
+content_margin_bottom = 18.0
+bg_color = Color(0.05, 0.063, 0.11, 0.72)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
 
 [node name="Hud" type="CanvasLayer"]
 process_mode = 3
@@ -51,6 +67,63 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
+
+[node name="Controls" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -160.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("controls_back")
+
+[node name="Row" type="HBoxContainer" parent="Controls"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 64
+
+[node name="Steer" parent="Controls/Row" instance=ExtResource("prompt")]
+layout_mode = 2
+actions = Array[StringName]([&"steer_left", &"steer_right"])
+picture = ExtResource("p_steer")
+
+[node name="Gas" parent="Controls/Row" instance=ExtResource("prompt")]
+layout_mode = 2
+actions = Array[StringName]([&"accelerate"])
+picture = ExtResource("p_gas")
+
+[node name="Brake" parent="Controls/Row" instance=ExtResource("prompt")]
+layout_mode = 2
+actions = Array[StringName]([&"brake"])
+picture = ExtResource("p_brake")
+
+[node name="Feathers" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(960, -60)
+emitting = false
+amount = 110
+texture = ExtResource("feather")
+lifetime = 3.2
+preprocess = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 10)
+direction = Vector2(0, 1)
+spread = 30.0
+gravity = Vector2(0, 220)
+initial_velocity_min = 180.0
+initial_velocity_max = 420.0
+angular_velocity_min = -220.0
+angular_velocity_max = 220.0
+angle_max = 360.0
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+color = Color(1, 0.82, 0.25, 1)
 
 [node name="Results" type="CenterContainer" parent="."]
 unique_name_in_owner = true

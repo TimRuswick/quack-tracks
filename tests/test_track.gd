@@ -18,12 +18,7 @@ func _ready() -> void:
 		print("test_track FAILED: timed out")
 		get_tree().quit(1))
 	_car.hit_wall.connect(func(_strength: float) -> void: _hits += 1)
-	if await _run():
-		print("test_track PASSED")
-		get_tree().quit()
-	else:
-		print("test_track FAILED")
-		get_tree().quit(1)
+	TestEnd.finish(self, "test_track", await _run())
 
 
 func _setup(id: String) -> void:

@@ -27,6 +27,12 @@ func shake(strength: float) -> void:
 	set_process(true)
 
 
+## Keeps the shake at least this strong for now. Call every frame, for rough ground.
+func hold(strength: float) -> void:
+	_trauma = maxf(_trauma, sqrt(clampf(strength, 0.0, 1.0)))
+	set_process(true)
+
+
 func _process(delta: float) -> void:
 	var camera: Camera3D = target as Camera3D
 	_time += delta * frequency

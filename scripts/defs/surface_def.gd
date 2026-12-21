@@ -24,3 +24,5 @@ extends Resource
 @export var enter_sound: StringName
 ## Spray thrown up by the wheels at full speed. 0 is none.
 @export_range(0.0, 1.0, 0.05) var spray: float = 0.0
+## Steady camera shake at full speed. 0 is smooth.
+@export_range(0.0, 1.0, 0.01) var rumble: float = 0.0

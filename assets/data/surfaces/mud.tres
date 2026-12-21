@@ -12,3 +12,4 @@ acceleration = 0.85
 drag = 1.6
 is_rough = true
 spray = 0.6
+rumble = 0.16

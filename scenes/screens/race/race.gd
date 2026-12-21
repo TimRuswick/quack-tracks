@@ -21,6 +21,17 @@ enum State { IDLE, COUNTDOWN, RACING, FINISHED }
 ## Plays the player's track and says when the hook lands.
 @export var rap: RapPlayer
 
+@export_group("Impact")
+## Camera shake for a full-speed wall hit, and when the boost lands.
+@export_range(0.0, 1.0, 0.05) var wall_shake: float = 0.75
+@export_range(0.0, 1.0, 0.05) var boost_shake: float = 0.45
+## Wall hits softer than this are only a scrape: no sound, no shake.
+@export_range(0.0, 1.0, 0.01) var wall_minimum: float = 0.1
+## Wall hits harder than this also stop the world for a moment.
+@export_range(0.0, 1.0, 0.05) var pause_from: float = 0.55
+## Shortest time between two wall sounds.
+@export_range(0.0, 1.0, 0.05, "suffix:s") var wall_gap: float = 0.2
+
 @export_group("Countdown")
 ## Time between lamps. Gameplay reason: the player needs a rhythm to time the start.
 @export_range(0.1, 1.5, 0.05, "suffix:s") var lamp_time: float = 0.55
@@ -35,9 +46,12 @@ var rap_track: RapTrack
 
 var _finish_order: Array[Car] = []
 var _run_id: int = 0
+var _last_wall: float = -1.0
 
 @onready var _player_driver: PlayerDriver = %PlayerDriver
 @onready var _hud: RaceHud = %Hud
+@onready var _shake: ScreenShake = %Shake
+@onready var _hit_pause: HitPause = %HitPause
 
 
 func _ready() -> void:
@@ -51,6 +65,14 @@ func _ready() -> void:
 	rap.hook_started.connect(_set_boost.bind(true))
 	rap.hook_ended.connect(_set_boost.bind(false))
 	rap.beat_hit.connect(_on_beat_hit)
+	cars[0].hit_wall.connect(_on_wall)
+	cars[0].hit_car.connect(_on_bump)
+	cars[0].surface_changed.connect(func(surface: SurfaceDef) -> void:
+		if surface.enter_sound != &"" and state == State.RACING:
+			Sfx.play(surface.enter_sound))
+	cars[0].slide_changed.connect(func(on: bool) -> void:
+		if on and state == State.RACING:
+			Sfx.play(&"car_skid"))
 
 
 ## Puts a car def on each car, the player's first, loads the track and starts the countdown.
@@ -70,6 +92,8 @@ func restart() -> void:
 	for i: int in cars.size():
 		var car: Car = cars[i]
 		car.boosting = false
+		_effects(car).stop()
+		_effects(car).start_engine()
 		car.place(track.grid[wrapi(i - 1, 0, track.grid.size())].global_transform)
 		_progress(car).restart()
 		_autopilot(car).plan()
@@ -104,6 +128,30 @@ func _count_down(run: int) -> void:
 
 func _process(_delta: float) -> void:
 	_hud.set_hook(rap.hook_charge(), rap.in_hook)
+	var rumble: float = cars[0].surface.rumble * clampf(cars[0].speed_ratio(), 0.0, 1.0)
+	if rumble > 0.02 and state == State.RACING:
+		_shake.hold(rumble)
+
+
+func _on_wall(strength: float) -> void:
+	var now: float = Time.get_ticks_msec() / 1000.0
+	if strength < wall_minimum or now - _last_wall < wall_gap or state != State.RACING:
+		return
+	_last_wall = now
+	Sfx.play(&"car_wall", 1.0, linear_to_db(clampf(strength * 1.4, 0.2, 1.0)))
+	_shake.shake(strength * wall_shake)
+	cars[0].visual.nod(strength)
+	if strength > pause_from:
+		_hit_pause.play()
+
+
+func _on_bump(strength: float) -> void:
+	var now: float = Time.get_ticks_msec() / 1000.0
+	if now - _last_wall < wall_gap or state != State.RACING:
+		return
+	_last_wall = now
+	Sfx.play(&"car_bump")
+	_shake.shake(0.15 + strength * 0.4)
 
 
 ## The hook is the boost: it starts and ends with the music, with no button.
@@ -111,6 +159,7 @@ func _set_boost(on: bool) -> void:
 	cars[0].boosting = on and state == State.RACING
 	if cars[0].boosting:
 		Sfx.play(&"boost_start")
+		_shake.shake(boost_shake)
 	elif state == State.RACING:
 		Sfx.play(&"boost_end")
 
@@ -201,10 +250,15 @@ func stop() -> void:
 	_player_driver.enabled = false
 	for car: Car in cars:
 		_autopilot(car).enabled = false
+		_effects(car).stop()
 
 
 func _progress(car: Car) -> TrackProgress:
 	return car.get_node(^"Progress") as TrackProgress
+
+
+func _effects(car: Car) -> CarEffects:
+	return car.get_node(^"%Effects") as CarEffects
 
 
 func _autopilot(car: Car) -> RivalDriver:

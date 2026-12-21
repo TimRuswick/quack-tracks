@@ -1,12 +1,58 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/entities/car/car.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/entities/car/car_effects.gd" id="fx"]
+[ext_resource type="Script" path="res://scenes/entities/car/skid_marks.gd" id="skid"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/engine_loop.wav" id="engine"]
 [ext_resource type="Resource" path="res://assets/data/cars/greenhead.tres" id="3"]
 [ext_resource type="Resource" path="res://assets/data/surfaces/asphalt.tres" id="4"]
 
 [sub_resource type="CapsuleShape3D" id="shape"]
 radius = 0.9
 height = 4.2
+
+[sub_resource type="Curve" id="shrink"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="puff_mat"]
+vertex_color_use_as_albedo = true
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="flame_mat"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="puff"]
+material = SubResource("puff_mat")
+radius = 0.5
+height = 1.0
+radial_segments = 7
+rings = 3
+
+[sub_resource type="BoxMesh" id="feather"]
+material = SubResource("puff_mat")
+size = Vector3(0.34, 0.03, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="skid_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.05, 0.06, 0.1, 0.5)
+
+[sub_resource type="PlaneMesh" id="skid_mesh"]
+material = SubResource("skid_mat")
+size = Vector2(0.32, 1.05)
+
+[sub_resource type="MultiMesh" id="skids"]
+transform_format = 1
+mesh = SubResource("skid_mesh")
+
+[sub_resource type="SphereMesh" id="flame"]
+material = SubResource("flame_mat")
+radius = 0.5
+height = 1.0
+radial_segments = 6
+rings = 2
 
 [node name="Car" type="CharacterBody3D"]
 collision_layer = 4
@@ -24,3 +70,126 @@ shape = SubResource("shape")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 target_position = Vector3(0, -2, 0)
+
+[node name="Effects" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("fx")
+
+[node name="Smoke" type="CPUParticles3D" parent="Effects"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 1.4)
+emitting = false
+amount = 60
+lifetime = 0.55
+mesh = SubResource("puff")
+emission_shape = 3
+emission_box_extents = Vector3(0.95, 0.05, 0.15)
+direction = Vector3(0, 0.6, 1)
+spread = 35
+gravity = Vector3(0, 2.0, 0)
+initial_velocity_min = 1.7999999999999998
+initial_velocity_max = 3.0
+scale_amount_min = 0.35
+scale_amount_max = 0.8
+scale_amount_curve = SubResource("shrink")
+color = Color(0.93, 0.94, 0.97, 1)
+
+[node name="Spray" type="CPUParticles3D" parent="Effects"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 1.4)
+emitting = false
+amount = 44
+lifetime = 0.5
+mesh = SubResource("puff")
+emission_shape = 3
+emission_box_extents = Vector3(0.95, 0.05, 0.2)
+direction = Vector3(0, 0.6, 1)
+spread = 28
+gravity = Vector3(0, -14.0, 0)
+initial_velocity_min = 4.2
+initial_velocity_max = 7.0
+scale_amount_min = 0.12
+scale_amount_max = 0.42
+scale_amount_curve = SubResource("shrink")
+color = Color(0.54, 0.35, 0.2, 1)
+
+[node name="FlameL" type="CPUParticles3D" parent="Effects"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.45, 2.25)
+emitting = false
+amount = 26
+lifetime = 0.16
+mesh = SubResource("flame")
+emission_shape = 3
+emission_box_extents = Vector3(0.04, 0.04, 0.04)
+direction = Vector3(0, 0.6, 1)
+spread = 9
+gravity = Vector3(0, 0.0, 0)
+initial_velocity_min = 5.3999999999999995
+initial_velocity_max = 9.0
+scale_amount_min = 0.22
+scale_amount_max = 0.42
+scale_amount_curve = SubResource("shrink")
+color = Color(1, 0.62, 0.12, 1)
+local_coords = true
+
+[node name="FlameR" type="CPUParticles3D" parent="Effects"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.45, 2.25)
+emitting = false
+amount = 26
+lifetime = 0.16
+mesh = SubResource("flame")
+emission_shape = 3
+emission_box_extents = Vector3(0.04, 0.04, 0.04)
+direction = Vector3(0, 0.6, 1)
+spread = 9
+gravity = Vector3(0, 0.0, 0)
+initial_velocity_min = 5.3999999999999995
+initial_velocity_max = 9.0
+scale_amount_min = 0.22
+scale_amount_max = 0.42
+scale_amount_curve = SubResource("shrink")
+color = Color(1, 0.62, 0.12, 1)
+local_coords = true
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="Effects"]
+unique_name_in_owner = true
+stream = ExtResource("engine")
+volume_db = -21.0
+unit_size = 14.0
+max_distance = 120.0
+
+[node name="Feathers" type="CPUParticles3D" parent="Effects"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.6)
+emitting = false
+amount = 30
+lifetime = 1.0
+one_shot = true
+local_coords = true
+explosiveness = 0.95
+mesh = SubResource("feather")
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 1, 0.3)
+spread = 70.0
+gravity = Vector3(0, -7, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 6.5
+angular_velocity_min = -400.0
+angular_velocity_max = 400.0
+angle_max = 360.0
+damping_min = 2.0
+damping_max = 5.0
+scale_amount_curve = SubResource("shrink")
+color = Color(1, 0.96, 0.84, 1)
+
+[node name="Skids" type="MultiMeshInstance3D" parent="Effects"]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+top_level = true
+cast_shadow = 0
+custom_aabb = AABB(-600, -10, -600, 1200, 20, 1200)
+multimesh = SubResource("skids")
+script = ExtResource("skid")

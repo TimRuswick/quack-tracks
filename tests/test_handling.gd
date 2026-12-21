@@ -16,13 +16,7 @@ func _ready() -> void:
 	_pad = %Pad
 	_car = _pad.get_node(^"%Car")
 	(_pad.get_node(^"%PlayerDriver") as PlayerDriver).process_mode = Node.PROCESS_MODE_DISABLED
-	# A failed assert ends _run early without a result, so only true counts as a pass.
-	if await _run():
-		print("test_handling PASSED")
-		get_tree().quit()
-	else:
-		print("test_handling FAILED")
-		get_tree().quit(1)
+	TestEnd.finish(self, "test_handling", await _run())
 
 
 func _begin(x: float = 0.0) -> void:

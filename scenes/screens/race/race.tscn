@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/components/driving/player_driver.gd" id="player"]
 [ext_resource type="Script" path="res://scenes/entities/camera/chase_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/components/juice/screen_shake.gd" id="shake"]
+[ext_resource type="Script" path="res://scripts/components/juice/hit_pause.gd" id="pause"]
 [ext_resource type="PackedScene" path="res://scenes/screens/race/race_hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/entities/rap/rap_player.tscn" id="rap"]
 [ext_resource type="Resource" path="res://assets/data/cars/breadwinner.tres" id="c2"]
@@ -65,6 +66,10 @@ progress = NodePath("../Progress")
 skill = 0.89
 lane = 1.8
 
+[node name="Ears" type="AudioListener3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 3)
+current = true
+
 [node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("car")]
 unique_name_in_owner = true
 current = true
@@ -75,6 +80,10 @@ car = NodePath("../Player")
 [node name="Shake" type="Node" parent="Camera"]
 unique_name_in_owner = true
 script = ExtResource("shake")
+
+[node name="HitPause" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("pause")
 
 [node name="RapPlayer" parent="." instance=ExtResource("rap")]
 unique_name_in_owner = true

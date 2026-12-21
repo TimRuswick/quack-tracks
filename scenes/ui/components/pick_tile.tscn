@@ -31,7 +31,7 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
-[sub_resource type="StyleBoxFlat" id="chosen"]
+[sub_resource type="StyleBoxFlat" id="dim"]
 bg_color = Color(0.05, 0.06, 0.11, 0.62)
 corner_radius_top_left = 24
 corner_radius_top_right = 24
@@ -75,7 +75,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Chosen" type="Panel" parent="."]
+[node name="Dim" type="Panel" parent="."]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -85,7 +85,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("chosen")
+theme_override_styles/panel = SubResource("dim")
 
 [node name="Focus" type="Panel" parent="."]
 unique_name_in_owner = true

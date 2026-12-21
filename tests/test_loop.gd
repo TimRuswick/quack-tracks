@@ -12,15 +12,7 @@ func _ready() -> void:
 	var passed: Variant = await _run()
 	(_game.get_node(^"%Race") as Race).stop()
 	(_game.get_node(^"%Garage") as Garage).stop()
-	for i: int in 6:
-		OS.delay_msec(20)
-		await get_tree().process_frame
-	if passed == true:
-		print("test_loop PASSED")
-		get_tree().quit()
-	else:
-		print("test_loop FAILED")
-		get_tree().quit(1)
+	TestEnd.finish(self, "test_loop", passed)
 
 
 ## Presses the focused control the way a player would.
@@ -50,7 +42,19 @@ func _run() -> bool:
 	assert(race.state == Race.State.COUNTDOWN)
 	assert(race.rap_track.hook == null and not (race.get_node(^"%Hud/%HookRing") as Control).visible)
 	assert(race.cars[0].def == garage.cars[0] and race.cars[1].def != race.cars[2].def)
+	var controls: Control = race.get_node(^"%Hud/%Controls")
+	assert(controls.visible, "the first race shows the controls")
 	await race.started
+	for action: StringName in [&"accelerate", &"steer_left", &"brake"]:
+		assert(controls.visible)
+		for down: bool in [true, false]:
+			var event: InputEventAction = InputEventAction.new()
+			event.action = action
+			event.pressed = down
+			Input.parse_input_event(event)
+			await get_tree().process_frame
+			await get_tree().process_frame
+	assert(not controls.visible, "the controls leave once all were used")
 	race.night_chosen.emit()
 	await get_tree().process_frame
 	assert(garage.visible and studio.visible and not race.visible)
@@ -82,7 +86,7 @@ func _run() -> bool:
 	await _accept()
 	assert(race.visible and not garage.visible)
 	assert(race.rap_track.hook != null and race.rap_track.beat == garage.beats[2])
-	assert((race.get_node(^"%Hud/%HookRing") as Control).visible)
+	assert((race.get_node(^"%Hud/%HookRing") as Control).visible and not controls.visible)
 	await race.started
 	assert(race.rap.is_playing())
 	race.night_chosen.emit()

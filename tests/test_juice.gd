@@ -5,13 +5,7 @@ func _ready() -> void:
 	get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:
 		print("test_juice FAILED: timed out")
 		get_tree().quit(1))
-	# A failed assert ends _run early without a result, so only true counts as a pass.
-	if await _run():
-		print("test_juice PASSED")
-		get_tree().quit()
-	else:
-		print("test_juice FAILED")
-		get_tree().quit(1)
+	TestEnd.finish(self, "test_juice", await _run())
 
 
 func _run() -> bool:
