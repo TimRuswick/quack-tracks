@@ -5,12 +5,16 @@ func _ready() -> void:
 	get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:
 		print("test_juice FAILED: timed out")
 		get_tree().quit(1))
-	await _run()
-	print("test_juice PASSED")
-	get_tree().quit()
+	# A failed assert ends _run early without a result, so only true counts as a pass.
+	if await _run():
+		print("test_juice PASSED")
+		get_tree().quit()
+	else:
+		print("test_juice FAILED")
+		get_tree().quit(1)
 
 
-func _run() -> void:
+func _run() -> bool:
 	assert(Sfx.has_id(&"ui_press") and Sfx.has_id(&"boost_start"))
 	assert(ThemeDB.get_project_theme() != null)
 	var button: Button = %Button
@@ -42,3 +46,4 @@ func _run() -> void:
 	assert(Engine.time_scale < 1.0 and Engine.time_scale > 0.0)
 	await get_tree().create_timer(0.2, true, false, true).timeout
 	assert(Engine.time_scale == 1.0, "hit pause must end")
+	return true

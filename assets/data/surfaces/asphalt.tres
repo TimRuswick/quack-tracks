@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SurfaceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/surface_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"asphalt"
+color = Color(0.290, 0.310, 0.369, 1)
+grip = 1.0
+top_speed = 1.0
+acceleration = 1.0
+drag = 1.5
+is_rough = false
+spray = 0.0

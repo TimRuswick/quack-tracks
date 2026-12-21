@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SurfaceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/surface_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"water"
+color = Color(0.208, 0.714, 0.902, 1)
+grip = 0.75
+top_speed = 0.6
+acceleration = 0.7
+drag = 2.2
+is_rough = true
+spray = 1.0
+enter_sound = &"car_splash"

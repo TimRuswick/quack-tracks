@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SurfaceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/surface_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mud"
+color = Color(0.541, 0.353, 0.204, 1)
+grip = 0.6
+top_speed = 0.86
+acceleration = 0.85
+drag = 1.6
+is_rough = true
+spray = 0.6
