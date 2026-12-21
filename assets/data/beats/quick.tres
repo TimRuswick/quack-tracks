@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BeatDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/beat_def.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/beats/quick.svg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/quick.ogg" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"quick"
+icon = ExtResource("2")
+color = Color(1, 0.48, 0.1, 1)
+stream = ExtResource("3")
+tempo = 100.0

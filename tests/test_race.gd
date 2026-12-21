@@ -10,7 +10,9 @@ func _ready() -> void:
 	get_tree().create_timer(600.0).timeout.connect(func() -> void:
 		print("test_race FAILED: timed out")
 		get_tree().quit(1))
-	if await _run():
+	var passed: Variant = await _run()
+	await _quiet()
+	if passed == true:
 		print("test_race PASSED")
 		get_tree().quit()
 	else:
@@ -31,7 +33,9 @@ func _run() -> bool:
 	var defs: Array[CarDef] = []
 	for id: String in ["greenhead", "breadwinner", "puddle_jumper"]:
 		defs.append(load("res://assets/data/cars/%s.tres" % id) as CarDef)
-	_race.begin(defs[0], [defs[1], defs[2]])
+	var rap: RapTrack = RapTrack.new()
+	rap.beat = load("res://assets/data/beats/quick.tres") as BeatDef
+	_race.begin(defs[0], [defs[1], defs[2]], rap)
 	var player: Car = _race.cars[0]
 	var from: Vector3 = player.global_position
 	assert(_race.state == Race.State.COUNTDOWN and _race.place == 3, "the player starts last")
@@ -70,3 +74,11 @@ func _run() -> bool:
 	_race.restart()
 	assert(not (_race.get_node(^"%Hud/%Results") as Control).visible)
 	return true
+
+
+## Stops the music and gives the audio thread time to let go of it before quitting.
+func _quiet() -> void:
+	_race.stop()
+	for i: int in 6:
+		OS.delay_msec(20)
+		await get_tree().process_frame

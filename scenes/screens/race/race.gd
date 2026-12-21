@@ -18,6 +18,8 @@ enum State { IDLE, COUNTDOWN, RACING, FINISHED }
 ## Car for each racer. The player's is first.
 @export var cars: Array[Car] = []
 @export var camera: ChaseCamera
+## Plays the player's track and says when the hook lands.
+@export var rap: RapPlayer
 
 @export_group("Countdown")
 ## Time between lamps. Gameplay reason: the player needs a rhythm to time the start.
@@ -28,6 +30,8 @@ enum State { IDLE, COUNTDOWN, RACING, FINISHED }
 var state: State = State.IDLE
 ## The player's current position, 1 is first.
 var place: int = 3
+## The track playing in the player's car. With no hook there is no boost.
+var rap_track: RapTrack
 
 var _finish_order: Array[Car] = []
 var _run_id: int = 0
@@ -44,10 +48,14 @@ func _ready() -> void:
 	_hud.garage_pressed.connect(_on_garage_pressed)
 	_hud.resume_pressed.connect(func() -> void: _set_paused(false))
 	_hud.pause_pressed.connect(_on_pause_pressed)
+	rap.hook_started.connect(_set_boost.bind(true))
+	rap.hook_ended.connect(_set_boost.bind(false))
+	rap.beat_hit.connect(_on_beat_hit)
 
 
-## Puts a car def on each car, the player's first, and starts the countdown.
-func begin(player_def: CarDef, rival_defs: Array[CarDef]) -> void:
+## Puts a car def on each car, the player's first, loads the track and starts the countdown.
+func begin(player_def: CarDef, rival_defs: Array[CarDef], new_track: RapTrack) -> void:
+	rap_track = new_track
 	cars[0].def = player_def
 	for i: int in rival_defs.size():
 		cars[i + 1].def = rival_defs[i]
@@ -57,6 +65,7 @@ func begin(player_def: CarDef, rival_defs: Array[CarDef]) -> void:
 func restart() -> void:
 	_set_paused(false)
 	_finish_order.clear()
+	rap.stop()
 	_run_id += 1
 	for i: int in cars.size():
 		var car: Car = cars[i]
@@ -68,7 +77,7 @@ func restart() -> void:
 	_player_driver.enabled = false
 	place = cars.size()
 	camera.snap()
-	_hud.reset(place, track.laps)
+	_hud.reset(place, track.laps, rap_track.hook != null)
 	state = State.COUNTDOWN
 	_count_down(_run_id)
 
@@ -86,10 +95,30 @@ func _count_down(run: int) -> void:
 	_player_driver.enabled = true
 	for i: int in range(1, cars.size()):
 		_autopilot(cars[i]).enabled = true
+	rap.play(rap_track)
 	started.emit()
 	await get_tree().create_timer(green_time, false).timeout
 	if run == _run_id:
 		_hud.hide_countdown()
+
+
+func _process(_delta: float) -> void:
+	_hud.set_hook(rap.hook_charge(), rap.in_hook)
+
+
+## The hook is the boost: it starts and ends with the music, with no button.
+func _set_boost(on: bool) -> void:
+	cars[0].boosting = on and state == State.RACING
+	if cars[0].boosting:
+		Sfx.play(&"boost_start")
+	elif state == State.RACING:
+		Sfx.play(&"boost_end")
+
+
+func _on_beat_hit(index: int) -> void:
+	_hud.bounce()
+	for car: Car in cars:
+		car.visual.nod(1.0 if rap.in_hook else (0.6 if index % 2 == 1 else 0.35))
 
 
 func _physics_process(_delta: float) -> void:
@@ -126,6 +155,7 @@ func _on_lap_done(lap: int, car: Car) -> void:
 
 func _finish() -> void:
 	state = State.FINISHED
+	cars[0].boosting = false
 	place = _finish_order.find(cars[0]) + 1
 	# The autopilot takes the wheel, so the car rolls on behind the results.
 	_player_driver.enabled = false
@@ -167,6 +197,7 @@ func _on_garage_pressed() -> void:
 func stop() -> void:
 	_run_id += 1
 	state = State.IDLE
+	rap.stop()
 	_player_driver.enabled = false
 	for car: Car in cars:
 		_autopilot(car).enabled = false

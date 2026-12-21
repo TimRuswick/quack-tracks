@@ -10,7 +10,10 @@ func _ready() -> void:
 	var defs: Array[CarDef] = []
 	for id: String in ["greenhead", "breadwinner", "puddle_jumper"]:
 		defs.append(load("res://assets/data/cars/%s.tres" % id) as CarDef)
-	_race.begin(defs[0], [defs[1], defs[2]])
+	var rap: RapTrack = RapTrack.new()
+	rap.beat = load("res://assets/data/beats/quick.tres") as BeatDef
+	rap.hook = load("res://assets/data/lyrics/hook_loaf.tres") as LyricDef
+	_race.begin(defs[0], [defs[1], defs[2]], rap)
 	await _shot("race_lights", 50)
 	await _race.started
 	(_race.get_node(^"%PlayerDriver") as Node).process_mode = Node.PROCESS_MODE_DISABLED

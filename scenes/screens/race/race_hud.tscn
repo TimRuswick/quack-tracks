@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/components/icon_button.tscn" id="btn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/position_badge.tscn" id="badge"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/lap_pips.tscn" id="pips"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/hook_ring.tscn" id="ring"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/countdown_lights.tscn" id="lights"]
 [ext_resource type="Texture2D" path="res://assets/sprites/icons/play.svg" id="i_play"]
 [ext_resource type="Texture2D" path="res://assets/sprites/icons/retry.svg" id="i_retry"]
@@ -44,6 +45,12 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_vertical = 0
+
+[node name="HookRing" parent="Margin" instance=ExtResource("ring")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
 
 [node name="Results" type="CenterContainer" parent="."]
 unique_name_in_owner = true

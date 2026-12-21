@@ -12,6 +12,7 @@ signal pause_pressed
 @onready var _place: PositionBadge = %Place
 @onready var _laps: LapPips = %Laps
 @onready var _lights: CountdownLights = %Lights
+@onready var _ring: HookRing = %HookRing
 @onready var _results: Control = %Results
 @onready var _pause: Control = %Pause
 
@@ -24,7 +25,8 @@ func _ready() -> void:
 	(%GarageButton as Button).pressed.connect(func() -> void: garage_pressed.emit())
 
 
-func reset(place: int, laps: int) -> void:
+func reset(place: int, laps: int, has_hook: bool) -> void:
+	_ring.visible = has_hook
 	_results.hide()
 	_place.place = place
 	_laps.laps = laps
@@ -46,6 +48,17 @@ func set_place(place: int) -> void:
 
 func set_laps_done(done: int) -> void:
 	_laps.done = done
+
+
+## charge is how full the ring is, 0 to 1. hot is on while the boost lasts.
+func set_hook(charge: float, hot: bool) -> void:
+	_ring.charge = charge
+	if _ring.hot != hot:
+		_ring.hot = hot
+
+
+func bounce() -> void:
+	_ring.bounce()
 
 
 func show_results(place: int) -> void:

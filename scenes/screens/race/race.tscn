@@ -9,14 +9,16 @@
 [ext_resource type="Script" path="res://scenes/entities/camera/chase_camera.gd" id="cam"]
 [ext_resource type="Script" path="res://scripts/components/juice/screen_shake.gd" id="shake"]
 [ext_resource type="PackedScene" path="res://scenes/screens/race/race_hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rap/rap_player.tscn" id="rap"]
 [ext_resource type="Resource" path="res://assets/data/cars/breadwinner.tres" id="c2"]
 [ext_resource type="Resource" path="res://assets/data/cars/puddle_jumper.tres" id="c3"]
 
-[node name="Race" type="Node3D" node_paths=PackedStringArray("track", "cars", "camera")]
+[node name="Race" type="Node3D" node_paths=PackedStringArray("track", "cars", "camera", "rap")]
 script = ExtResource("1")
 track = NodePath("Track")
 cars = [NodePath("Player"), NodePath("RivalA"), NodePath("RivalB")]
 camera = NodePath("Camera")
+rap = NodePath("RapPlayer")
 
 [node name="Track" parent="." instance=ExtResource("track")]
 
@@ -73,6 +75,9 @@ car = NodePath("../Player")
 [node name="Shake" type="Node" parent="Camera"]
 unique_name_in_owner = true
 script = ExtResource("shake")
+
+[node name="RapPlayer" parent="." instance=ExtResource("rap")]
+unique_name_in_owner = true
 
 [node name="Hud" parent="." instance=ExtResource("hud")]
 unique_name_in_owner = true

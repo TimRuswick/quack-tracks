@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LyricDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/lyric_def.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lyrics/webbed_foot.svg" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/slow_heavy/webbed_foot.ogg" id="slow_heavy"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/middle/webbed_foot.ogg" id="middle"]
+[ext_resource type="AudioStream" path="res://assets/audio/voice/quick/webbed_foot.ogg" id="quick"]
+
+[resource]
+script = ExtResource("1")
+id = &"webbed_foot"
+icon = ExtResource("2")
+rhyme = 0
+text_key = "LYRIC_WEBBED_FOOT"
+voices = Dictionary[StringName, AudioStream]({
+&"slow_heavy": ExtResource("slow_heavy"),
+&"middle": ExtResource("middle"),
+&"quick": ExtResource("quick")
+})
