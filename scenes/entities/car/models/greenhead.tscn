@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/car/car_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/cars/greenhead.glb" id="2"]
+
+[node name="Greenhead" type="Node3D" node_paths=PackedStringArray("body", "duck_head", "front_wheels", "rear_wheels")]
+script = ExtResource("1")
+body = NodePath("Model/greenhead/Body")
+duck_head = NodePath("Model/greenhead/Body/DuckHead")
+front_wheels = [NodePath("Model/greenhead/WheelFL"), NodePath("Model/greenhead/WheelFR")]
+rear_wheels = [NodePath("Model/greenhead/WheelRL"), NodePath("Model/greenhead/WheelRR")]
+wheel_radius = 0.38
+
+[node name="Model" parent="." instance=ExtResource("2")]

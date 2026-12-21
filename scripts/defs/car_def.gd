@@ -4,6 +4,8 @@ extends Resource
 
 ## Name used by code and tests. Never shown to the player.
 @export var id: StringName
+## The car's looks: a scene with a CarVisual at its root.
+@export var model: PackedScene
 ## The car's main color, used for its icon and position marker.
 @export var color: Color = Color.WHITE
 

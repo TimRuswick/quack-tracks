@@ -10,8 +10,12 @@ signal surface_changed(surface: SurfaceDef)
 signal slide_changed(sliding: bool)
 signal boost_changed(boosting: bool)
 
-## Which car this is.
-@export var def: CarDef
+## Which car this is. Setting it swaps the model.
+@export var def: CarDef:
+	set(value):
+		def = value
+		if is_node_ready():
+			_show_model()
 ## Surface used when the ground has none set.
 @export var default_surface: SurfaceDef
 
@@ -37,6 +41,8 @@ var forward_speed: float = 0.0
 ## Sideways speed in m/s, positive to the right.
 var side_speed: float = 0.0
 var surface: SurfaceDef
+## The model on show. It comes from the CarDef.
+var visual: CarVisual
 var sliding: bool = false
 var boosting: bool = false:
 	set(value):
@@ -52,6 +58,15 @@ var _fall_speed: float = 0.0
 
 func _ready() -> void:
 	surface = default_surface
+	_show_model()
+
+
+func _show_model() -> void:
+	if visual != null:
+		visual.queue_free()
+	visual = def.model.instantiate() as CarVisual
+	visual.car = self
+	add_child(visual)
 
 
 ## How far the front wheels are turned right now, -1 to 1.

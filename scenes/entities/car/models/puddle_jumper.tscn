@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/car/car_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/cars/puddle_jumper.glb" id="2"]
+
+[node name="PuddleJumper" type="Node3D" node_paths=PackedStringArray("body", "duck_head", "front_wheels", "rear_wheels")]
+script = ExtResource("1")
+body = NodePath("Model/puddle_jumper/Body")
+duck_head = NodePath("Model/puddle_jumper/Body/DuckHead")
+front_wheels = [NodePath("Model/puddle_jumper/WheelFL"), NodePath("Model/puddle_jumper/WheelFR")]
+rear_wheels = [NodePath("Model/puddle_jumper/WheelRL"), NodePath("Model/puddle_jumper/WheelRR")]
+wheel_radius = 0.46
+
+[node name="Model" parent="." instance=ExtResource("2")]
