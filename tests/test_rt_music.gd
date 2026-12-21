@@ -39,7 +39,8 @@ func _run() -> bool:
 	var rap: RapPlayer = _race.rap
 	rap.line_started.connect(func(slot: int) -> void:
 		_slots.append(slot)
-		_worst = maxf(_worst, rap._mixed() - (slot * track.beat.bar_length() - RapPlayer.LEAD) if slot > 0 else 0.0))
+		# The first line starts with the beat itself, so it has no lead to use.
+		_worst = maxf(_worst, rap.last_delay if slot > 0 else 0.0))
 	var defs: Array[CarDef] = []
 	for id: String in ["greenhead", "breadwinner", "puddle_jumper"]:
 		defs.append(load("res://assets/data/cars/%s.tres" % id) as CarDef)

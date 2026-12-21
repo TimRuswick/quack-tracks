@@ -7,19 +7,21 @@ extends Node
 signal beat_hit(index: int)
 signal hook_started
 signal hook_ended
-## A line began. slot is 0 to 3 for the verse, 4 for the hook.
+## A line reached its bar line. slot is 0 to 3 for the verse, 4 for the hook.
 signal line_started(slot: int)
 
-## Quiet at the start of every voice file. It lets a line start early and still land on the bar.
-const LEAD: float = 0.06
+## Every voice file starts this long before its bar line, so a word's first consonant can come
+## early. The same as LEAD in TOOLS/build_voices.py.
+const LEAD: float = 0.2
 const HOOK_SLOT: int = 4
 const HOOK_BAR: int = 4
 const HOOK_BARS: int = 2
 const SLOTS: int = 5
 
 @export_group("Feel")
-## A line that couldn't start on time is skipped if it is later than this.
-@export_range(0.05, 1.0, 0.05, "suffix:s") var latest_start: float = 0.3
+## A line that couldn't start on time is skipped if it is later than this. Counted from the start
+## of its file, LEAD before the bar line.
+@export_range(0.05, 1.0, 0.05, "suffix:s") var latest_start: float = 0.45
 
 ## Off keeps the lines quiet, so the studio can play single lines over the beat.
 @export var play_lines: bool = true
@@ -27,11 +29,15 @@ const SLOTS: int = 5
 var track: RapTrack
 ## True while the hook is being heard.
 var in_hook: bool = false
+## How late the last voice was started, in seconds.
+var last_delay: float = 0.0
 
 var _loops: int = 0
 var _last_position: float = 0.0
 var _next_line: int = 0
 var _last_beat: int = -1
+var _spoken_slot: int = -1
+var _spoken_at: float = 0.0
 var _preview: LyricDef
 var _preview_at: float = 0.0
 
@@ -55,6 +61,7 @@ func play(new_track: RapTrack) -> void:
 	_last_position = 0.0
 	_next_line = 0
 	_last_beat = -1
+	_spoken_slot = -1
 	_preview = null
 	set_process(true)
 
@@ -128,6 +135,10 @@ func _process(_delta: float) -> void:
 
 	var bar_length: float = track.beat.bar_length()
 	var heard: float = _heard()
+	if _spoken_slot >= 0 and heard >= _spoken_at:
+		var slot: int = _spoken_slot
+		_spoken_slot = -1
+		line_started.emit(slot)
 	var beat: int = int(heard / bar_length * 4.0)
 	if beat != _last_beat:
 		_last_beat = beat
@@ -156,4 +167,6 @@ func _start_lines() -> void:
 	var voice: AudioStreamPlayer = _voices[_next_line % _voices.size()]
 	voice.stream = lyric.voices[track.beat.id]
 	voice.play(late)
-	line_started.emit(slot)
+	last_delay = late
+	_spoken_slot = slot
+	_spoken_at = due + LEAD
