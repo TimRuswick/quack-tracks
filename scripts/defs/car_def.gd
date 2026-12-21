@@ -54,3 +54,9 @@ extends Resource
 @export_range(1.0, 2.0, 0.01) var boost_speed: float = 1.28
 ## Acceleration added while the hook plays.
 @export_range(0.0, 60.0, 0.5, "suffix:m/s²") var boost_push: float = 16.0
+
+
+## Fastest turn in rad/s at a speed in m/s, without sliding.
+func turn_limit(speed: float) -> float:
+	var most: float = turn_rate * turn_curve.sample_baked(clampf(speed / top_speed, 0.0, 1.0))
+	return minf(most, speed / min_radius)

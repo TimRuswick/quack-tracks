@@ -1,0 +1,620 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/track.gd" id="track"]
+[ext_resource type="Script" path="res://scenes/entities/surface/surface_body.gd" id="surf"]
+[ext_resource type="PackedScene" path="res://scenes/entities/road/road_strip.tscn" id="strip"]
+[ext_resource type="Resource" path="res://assets/data/surfaces/asphalt.tres" id="s_asphalt"]
+[ext_resource type="Resource" path="res://assets/data/surfaces/mud.tres" id="s_mud"]
+[ext_resource type="Resource" path="res://assets/data/surfaces/water.tres" id="s_water"]
+[ext_resource type="Resource" path="res://assets/data/surfaces/grass.tres" id="s_grass"]
+[ext_resource type="Material" path="res://assets/materials/asphalt.tres" id="m_asphalt"]
+[ext_resource type="Material" path="res://assets/materials/mud.tres" id="m_mud"]
+[ext_resource type="Material" path="res://assets/materials/water.tres" id="m_water"]
+[ext_resource type="Material" path="res://assets/materials/grass.tres" id="m_grass"]
+[ext_resource type="Material" path="res://assets/materials/deep_water.tres" id="m_deep_water"]
+[ext_resource type="Material" path="res://assets/materials/kerb.tres" id="m_kerb"]
+[ext_resource type="Material" path="res://assets/materials/barrier.tres" id="m_barrier"]
+[ext_resource type="Material" path="res://assets/materials/barrier_water.tres" id="m_barrier_water"]
+[ext_resource type="Material" path="res://assets/materials/finish.tres" id="m_finish"]
+[ext_resource type="Material" path="res://assets/materials/paint_white.tres" id="m_paint_white"]
+
+[sub_resource type="Curve3D" id="lap"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector3Array(0.000, 0, 0.000, 0.000, 0, 0.000, 205.000, 0, 60.000, 0.000, 0, 0.000, -0.000, 0, -17.766, 205.000, 0, -183.515, 17.714, 0, 1.363, 0.000, 0, 0.000, 173.608, 0, -217.415, 0.000, 0, 0.000, -12.162, 0, -0.936, 95.113, 0, -223.453, 5.455, 0, -10.910, 0.000, 0, 0.000, 65.979, 0, -206.958, 0.000, 0, 0.000, -5.991, 0, 11.983, 42.021, 0, -159.043, 9.756, 0, 9.182, 0.000, 0, 0.000, 10.426, 0, -153.423, 0.000, 0, 0.000, -3.990, 0, -3.755, -48.751, 0, -209.119, 5.471, 0, -0.304, 0.000, 0, 0.000, -63.568, 0, -214.524, 0.000, 0, 0.000, -21.782, 0, 1.210, -196.482, 0, -207.140, 0.641, 0, -21.806, 0.000, 0, 0.000, -236.134, 0, -166.439, 0.000, 0, 0.000, -0.329, 0, 11.192, -239.386, 0, -55.863, -11.173, 0, 0.721, 0.000, 0, 0.000, -219.171, 0, -36.344, 0.000, 0, 0.000, 8.227, 0, -0.531, -99.866, 0, -44.041, -0.587, 0, -8.223, 0.000, 0, 0.000, -83.939, 0, -30.141, 0.000, 0, 0.000, 0.554, 0, 7.750, -80.978, 0, 11.308, 7.671, 0, -1.237, 0.000, 0, 0.000, -93.551, 0, 27.186, 0.000, 0, 0.000, -12.724, 0, 2.052, -212.219, 0, 46.326, -1.551, 0, -12.794, 0.000, 0, 0.000, -232.223, 0, 72.907, 0.000, 0, 0.000, 2.197, 0, 18.127, -218.788, 0, 183.751, -18.219, 0, -1.215, 0.000, 0, 0.000, -183.592, 0, 217.094, 0.000, 0, 0.000, 11.228, 0, 0.749, -83.290, 0, 223.781, -5.790, 0, 9.649, 0.000, 0, 0.000, -55.569, 0, 209.282, 0.000, 0, 0.000, 3.628, 0, -6.046, -10.899, 0, 134.831, -7.040, 0, -0.391, 0.000, 0, 0.000, 6.448, 0, 125.636, 0.000, 0, 0.000, 10.835, 0, 0.602, 66.635, 0, 128.980, -2.236, 0, -10.619, 0.000, 0, 0.000, 88.789, 0, 147.999, 0.000, 0, 0.000, 2.525, 0, 11.992, 100.562, 0, 203.920, -12.194, 0, 1.219, 0.000, 0, 0.000, 126.435, 0, 222.856, 0.000, 0, 0.000, 13.291, 0, -1.329, 181.587, 0, 217.341, -0.000, 0, 13.358, 0.000, 0, 0.000, 205.000, 0, 191.470, 0.000, 0, 0.000, 0.000, 0, 0.000, 205.000, 0, 60.000),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 32
+
+[sub_resource type="Curve3D" id="cut"]
+bake_interval = 1.0
+_data = {
+"points": PackedVector3Array(0.000, 0, 0.000, 0.000, 0, 0.000, 201.000, 0, -108.000, 0.000, 0, 0.000, 0.000, 0, 0.000, 112.000, 0, -219.000),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="ProceduralSkyMaterial" id="skymat"]
+sky_top_color = Color(0.13, 0.45, 0.85, 1)
+sky_horizon_color = Color(0.62, 0.83, 0.96, 1)
+sky_curve = 0.25
+ground_bottom_color = Color(0.36, 0.63, 0.26, 1)
+ground_horizon_color = Color(0.62, 0.83, 0.96, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skymat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.7, 0.9, 1)
+ambient_light_energy = 0.45
+fog_enabled = true
+fog_light_color = Color(0.62, 0.83, 0.96, 1)
+fog_density = 0.0006
+fog_sky_affect = 0.0
+
+[sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(900, 2, 900)
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = ExtResource("m_grass")
+size = Vector2(900, 900)
+
+[sub_resource type="CylinderMesh" id="pond"]
+material = ExtResource("m_deep_water")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.02
+radial_segments = 40
+rings = 0
+
+[node name="BigPond" type="Node3D" node_paths=PackedStringArray("path", "grid")]
+script = ExtResource("track")
+path = NodePath("Path")
+grid = [NodePath("Grid/First"), NodePath("Grid/Second"), NodePath("Grid/Third")]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.413, 0.492, 0, 0.766, 0.643, -0.643, -0.492, 0.587, 0, 60, 0)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 0.8
+shadow_enabled = true
+directional_shadow_max_distance = 140.0
+
+[node name="Path" type="Path3D" parent="."]
+curve = SubResource("lap")
+
+[node name="Shortcut" type="Path3D" parent="."]
+curve = SubResource("cut")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_mask = 0
+script = ExtResource("surf")
+surface = ExtResource("s_grass")
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("ground_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+
+[node name="Pond" type="Node3D" parent="."]
+
+[node name="Water1" type="MeshInstance3D" parent="Pond"]
+transform = Transform3D(68, 0, 0, 0, 1, 0, 0, 0, 70, 118, 0.01, -108)
+mesh = SubResource("pond")
+
+[node name="Water2" type="MeshInstance3D" parent="Pond"]
+transform = Transform3D(92, 0, 0, 0, 1, 0, 0, 0, 84, 60, 0.02, -20)
+mesh = SubResource("pond")
+
+[node name="Water3" type="MeshInstance3D" parent="Pond"]
+transform = Transform3D(62, 0, 0, 0, 1, 0, 0, 0, 52, 105, 0.03, 42)
+mesh = SubResource("pond")
+
+[node name="Road" type="Node3D" parent="."]
+
+[node name="Asphalt" parent="Road" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 0.0
+to_m = 0.0
+left = -7.00
+right = 7.00
+lift = 0.04
+step = 2.0
+material = ExtResource("m_asphalt")
+surface = ExtResource("s_asphalt")
+
+[node name="Mud" parent="Road" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1478.0
+to_m = 1655.0
+left = -7.00
+right = 7.00
+lift = 0.08
+step = 2.0
+material = ExtResource("m_mud")
+surface = ExtResource("s_mud")
+
+[node name="Shallows" parent="Road" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Shortcut")
+from_m = 24.0
+to_m = 120.5
+left = -6.50
+right = 6.50
+lift = 0.03
+step = 2.0
+material = ExtResource("m_water")
+surface = ExtResource("s_water")
+
+[node name="ShallowsIn" parent="Road" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Shortcut")
+from_m = 8.5
+to_m = 24.0
+left = -5.00
+right = 5.00
+lift = 0.028
+step = 2.0
+material = ExtResource("m_water")
+surface = ExtResource("s_water")
+
+[node name="LineLeft" parent="Road" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 0.0
+to_m = 0.0
+left = -6.70
+right = -6.45
+lift = 0.05
+step = 2.0
+material = ExtResource("m_paint_white")
+surface = ExtResource("s_asphalt")
+
+[node name="LineRight" parent="Road" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 0.0
+to_m = 0.0
+left = 6.45
+right = 6.70
+lift = 0.05
+step = 2.0
+material = ExtResource("m_paint_white")
+surface = ExtResource("s_asphalt")
+
+[node name="Finish" parent="Road" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 0.0
+to_m = 2.0
+left = -7.00
+right = 7.00
+lift = 0.06
+step = 1.0
+material = ExtResource("m_finish")
+surface = ExtResource("s_asphalt")
+
+[node name="Kerbs" type="Node3D" parent="."]
+
+[node name="Corner01Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 235.1
+to_m = 302.1
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner01Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 235.1
+to_m = 302.1
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner02Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 365.1
+to_m = 416.1
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner02Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 365.1
+to_m = 416.1
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner03Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 454.1
+to_m = 507.1
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner03Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 454.1
+to_m = 507.1
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner04Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 572.2
+to_m = 605.2
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner04Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 572.2
+to_m = 605.2
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner05Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 722.2
+to_m = 800.2
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner05Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 722.2
+to_m = 800.2
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner06Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 895.3
+to_m = 942.3
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner06Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 895.3
+to_m = 942.3
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner07Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1046.3
+to_m = 1085.3
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner07Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1046.3
+to_m = 1085.3
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner08Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1111.3
+to_m = 1149.3
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner08Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1111.3
+to_m = 1149.3
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner09Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1253.4
+to_m = 1306.4
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner09Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1253.4
+to_m = 1306.4
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner10Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1402.4
+to_m = 1470.4
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner10Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1402.4
+to_m = 1470.4
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner11Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1555.5
+to_m = 1604.5
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner11Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1555.5
+to_m = 1604.5
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner12Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1674.5
+to_m = 1711.5
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner12Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1674.5
+to_m = 1711.5
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner13Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1755.5
+to_m = 1803.5
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner13Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1755.5
+to_m = 1803.5
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner14Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1844.6
+to_m = 1895.6
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner14Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1844.6
+to_m = 1895.6
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner15Left" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1934.6
+to_m = 1989.6
+left = -8.30
+right = -7.00
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Corner15Right" parent="Kerbs" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+path = NodePath("../../Path")
+from_m = 1934.6
+to_m = 1989.6
+left = 7.00
+right = 8.30
+lift = 0.06
+step = 1.5
+material = ExtResource("m_kerb")
+surface = ExtResource("s_asphalt")
+
+[node name="Barriers" type="Node3D" parent="."]
+
+[node name="Outside" parent="Barriers" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+collision_layer = 2
+path = NodePath("../../Path")
+from_m = 0.0
+to_m = 0.0
+left = 11.70
+right = 7.00
+lift = 0.04
+step = 1.5
+material = ExtResource("m_barrier")
+surface = ExtResource("s_asphalt")
+wall_height = 1.1
+
+[node name="InsideStart" parent="Barriers" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+collision_layer = 2
+path = NodePath("../../Path")
+from_m = 0.0
+to_m = 168.1
+left = -11.70
+right = 7.00
+lift = 0.04
+step = 1.5
+material = ExtResource("m_barrier")
+surface = ExtResource("s_asphalt")
+wall_height = 1.1
+
+[node name="Island" parent="Barriers" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+collision_layer = 2
+path = NodePath("../../Path")
+from_m = 187.1
+to_m = 339.1
+left = -11.70
+right = 7.00
+lift = 0.04
+step = 1.5
+material = ExtResource("m_barrier")
+surface = ExtResource("s_asphalt")
+wall_height = 1.1
+
+[node name="InsideRest" parent="Barriers" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+collision_layer = 2
+path = NodePath("../../Path")
+from_m = 356.1
+to_m = 0.0
+left = -11.70
+right = 7.00
+lift = 0.04
+step = 1.5
+material = ExtResource("m_barrier")
+surface = ExtResource("s_asphalt")
+wall_height = 1.1
+
+[node name="ShortcutLeft" parent="Barriers" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+collision_layer = 2
+path = NodePath("../../Shortcut")
+from_m = 4.0
+to_m = 137.0
+left = -6.50
+right = 7.00
+lift = 0.04
+step = 2.0
+material = ExtResource("m_barrier_water")
+surface = ExtResource("s_asphalt")
+wall_height = 1.1
+
+[node name="ShortcutRight" parent="Barriers" node_paths=PackedStringArray("path") instance=ExtResource("strip")]
+collision_layer = 2
+path = NodePath("../../Shortcut")
+from_m = 20.0
+to_m = 124.5
+left = 6.50
+right = 7.00
+lift = 0.04
+step = 2.0
+material = ExtResource("m_barrier_water")
+surface = ExtResource("s_asphalt")
+wall_height = 1.1
+
+[node name="Grid" type="Node3D" parent="."]
+
+[node name="First" type="Marker3D" parent="Grid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 202, 0.1, 67)
+
+[node name="Second" type="Marker3D" parent="Grid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 208, 0.1, 74)
+
+[node name="Third" type="Marker3D" parent="Grid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 202, 0.1, 81)

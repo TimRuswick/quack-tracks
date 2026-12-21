@@ -107,11 +107,9 @@ func _update_steering(delta: float) -> void:
 		sliding = slide_now
 		slide_changed.emit(sliding)
 
-	var ratio: float = clampf(speed_ratio(), 0.0, 1.0)
-	var most: float = def.turn_rate * def.turn_curve.sample_baked(ratio)
+	var most: float = def.turn_limit(absf(forward_speed))
 	if sliding:
-		most *= def.slide_turn
-	most = minf(most, absf(forward_speed) / def.min_radius)
+		most = minf(most * def.slide_turn, absf(forward_speed) / def.min_radius)
 	var turn: float = _wheel * most * signf(forward_speed) * delta
 	if not is_on_floor():
 		return

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/kerb.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/color_a = Color(1, 0.79, 0.16, 1)
+shader_parameter/color_b = Color(1, 0.48, 0.1, 1)
+shader_parameter/block = 4.0
