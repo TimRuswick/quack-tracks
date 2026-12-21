@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/garage/studio_panel.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/pick_tile.tscn" id="tile"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/track_slot.tscn" id="slot"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/icon_button.tscn" id="btn"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icons/flag.svg" id="flag"]
+[ext_resource type="Script" path="res://scripts/defs/lyric_def.gd" id="ldef"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/comb.tres" id="l_comb"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/headphones.tres" id="l_headphones"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/mirror.tres" id="l_mirror"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/webbed_foot.tres" id="l_webbed_foot"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/bread.tres" id="l_bread"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/chain.tres" id="l_chain"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/tail_light.tres" id="l_tail_light"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/ducking.tres" id="l_ducking"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/ice.tres" id="l_ice"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/hill.tres" id="l_hill"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/reeds.tres" id="l_reeds"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/receipt.tres" id="l_receipt"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/wings.tres" id="l_wings"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/microphone.tres" id="l_microphone"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/ring.tres" id="l_ring"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/speaker.tres" id="l_speaker"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/hook_stop.tres" id="l_hook_stop"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/hook_wow.tres" id="l_hook_wow"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/hook_wheel.tres" id="l_hook_wheel"]
+[ext_resource type="Resource" path="res://assets/data/lyrics/hook_loaf.tres" id="l_hook_loaf"]
+
+[node name="Studio" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 44
+script = ExtResource("1")
+lyrics = Array[ExtResource("ldef")]([ExtResource("l_comb"), ExtResource("l_headphones"), ExtResource("l_mirror"), ExtResource("l_webbed_foot"), ExtResource("l_bread"), ExtResource("l_chain"), ExtResource("l_tail_light"), ExtResource("l_ducking"), ExtResource("l_ice"), ExtResource("l_hill"), ExtResource("l_reeds"), ExtResource("l_receipt"), ExtResource("l_wings"), ExtResource("l_microphone"), ExtResource("l_ring"), ExtResource("l_speaker"), ExtResource("l_hook_stop"), ExtResource("l_hook_wow"), ExtResource("l_hook_wheel"), ExtResource("l_hook_loaf")])
+
+[node name="BeatCards" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 26
+
+[node name="Beat1" parent="BeatCards" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Beat2" parent="BeatCards" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Beat3" parent="BeatCards" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Track" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 52
+
+[node name="VerseSlots" type="HBoxContainer" parent="Track"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 26
+
+[node name="Slot1" parent="Track/VerseSlots" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="Slot2" parent="Track/VerseSlots" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="Slot3" parent="Track/VerseSlots" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="Slot4" parent="Track/VerseSlots" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="HookSlot" parent="Track" instance=ExtResource("slot")]
+unique_name_in_owner = true
+layout_mode = 2
+empty_color = Color(0.2, 0.85, 0.5, 0.9)
+
+[node name="GoHolder" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="GoButton" parent="GoHolder" instance=ExtResource("btn")]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("flag")
+
+[node name="Bottom" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 26
+
+[node name="Caption" type="Label" parent="Bottom"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tiles" type="HBoxContainer" parent="Bottom"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="VerseTiles" type="GridContainer" parent="Bottom/Tiles"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 22
+columns = 8
+
+[node name="Tile01" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile02" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile03" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile04" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile05" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile06" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile07" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile08" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile09" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile10" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile11" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile12" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile13" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile14" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile15" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Tile16" parent="Bottom/Tiles/VerseTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="HookTiles" type="GridContainer" parent="Bottom/Tiles"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 22
+columns = 2
+
+[node name="Hook1" parent="Bottom/Tiles/HookTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Hook2" parent="Bottom/Tiles/HookTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Hook3" parent="Bottom/Tiles/HookTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[node name="Hook4" parent="Bottom/Tiles/HookTiles" instance=ExtResource("tile")]
+layout_mode = 2
+
+[connection signal="focus_entered" from="GoHolder/GoButton" to="." method="_on_go_focused"]

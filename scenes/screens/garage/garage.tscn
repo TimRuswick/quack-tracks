@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/garage/garage.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/defs/car_def.gd" id="cdef"]
+[ext_resource type="Script" path="res://scripts/defs/beat_def.gd" id="bdef"]
+[ext_resource type="Resource" path="res://assets/data/cars/greenhead.tres" id="c_greenhead"]
+[ext_resource type="Resource" path="res://assets/data/cars/breadwinner.tres" id="c_breadwinner"]
+[ext_resource type="Resource" path="res://assets/data/cars/puddle_jumper.tres" id="c_puddle_jumper"]
+[ext_resource type="Resource" path="res://assets/data/beats/slow_heavy.tres" id="b_slow_heavy"]
+[ext_resource type="Resource" path="res://assets/data/beats/middle.tres" id="b_middle"]
+[ext_resource type="Resource" path="res://assets/data/beats/quick.tres" id="b_quick"]
+[ext_resource type="PackedScene" path="res://assets/models/scenery/garage.glb" id="m_garage"]
+[ext_resource type="PackedScene" path="res://assets/models/scenery/turntable.glb" id="m_turntable"]
+[ext_resource type="PackedScene" path="res://assets/models/scenery/microphone.glb" id="m_microphone"]
+[ext_resource type="PackedScene" path="res://scenes/entities/rap/rap_player.tscn" id="rap"]
+[ext_resource type="PackedScene" path="res://scenes/screens/garage/studio_panel.tscn" id="studio"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/pick_tile.tscn" id="tile"]
+
+[sub_resource type="Environment" id="day"]
+background_mode = 1
+background_color = Color(0.5, 0.75, 0.95, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.82, 1, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="Environment" id="night"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.3, 0.7, 1)
+ambient_light_energy = 0.5
+
+[node name="Garage" type="Node3D" node_paths=PackedStringArray("rap", "stands")]
+script = ExtResource("1")
+cars = Array[ExtResource("cdef")]([ExtResource("c_greenhead"), ExtResource("c_breadwinner"), ExtResource("c_puddle_jumper")])
+beats = Array[ExtResource("bdef")]([ExtResource("b_slow_heavy"), ExtResource("b_middle"), ExtResource("b_quick")])
+rap = NodePath("RapPlayer")
+stands = [NodePath("Show/Car1"), NodePath("Show/Car2"), NodePath("Show/Car3")]
+
+[node name="Set" parent="." instance=ExtResource("m_garage")]
+
+[node name="Microphone" parent="." instance=ExtResource("m_microphone")]
+unique_name_in_owner = true
+visible = false
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 1.9000, 0.0000, 2.6000)
+
+[node name="Stands" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Spot1" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.9063, 0.0000, -0.4226, 0.0000, 1.0000, 0.0000, 0.4226, 0.0000, -0.9063, -6.2000, 0.2800, -1.2000)
+
+[node name="Spot2" type="Marker3D" parent="Stands"]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, -1.0000, 0.0000, 0.2800, -1.2000)
+
+[node name="Spot3" type="Marker3D" parent="Stands"]
+transform = Transform3D(-0.9063, 0.0000, 0.4226, 0.0000, 1.0000, 0.0000, -0.4226, 0.0000, -0.9063, 6.2000, 0.2800, -1.2000)
+
+[node name="Turntables" type="Node3D" parent="."]
+
+[node name="Turntable1" parent="Turntables" instance=ExtResource("m_turntable")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -6.2000, 0.0000, -1.2000)
+
+[node name="Turntable2" parent="Turntables" instance=ExtResource("m_turntable")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, -1.2000)
+
+[node name="Turntable3" parent="Turntables" instance=ExtResource("m_turntable")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 6.2000, 0.0000, -1.2000)
+
+[node name="Show" type="Node3D" parent="."]
+
+[node name="Car1" type="Node3D" parent="Show"]
+transform = Transform3D(-0.9063, 0.0000, -0.4226, 0.0000, 1.0000, 0.0000, 0.4226, 0.0000, -0.9063, -6.2000, 0.2800, -1.2000)
+
+[node name="Car2" type="Node3D" parent="Show"]
+transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, -1.0000, 0.0000, 0.2800, -1.2000)
+
+[node name="Car3" type="Node3D" parent="Show"]
+transform = Transform3D(-0.9063, 0.0000, 0.4226, 0.0000, 1.0000, 0.0000, -0.4226, 0.0000, -0.9063, 6.2000, 0.2800, -1.2000)
+
+[node name="NightStand" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(-0.9272, 0.0000, -0.3746, 0.0000, 1.0000, 0.0000, 0.3746, 0.0000, -0.9272, 0.0000, 0.2800, -0.6000)
+
+[node name="DayLight" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Sun" type="DirectionalLight3D" parent="DayLight"]
+transform = Transform3D(0.8944, -0.3172, 0.3152, 0.0000, 0.7049, 0.7093, -0.4472, -0.6344, 0.6305, 4.0000, 9.0000, 8.0000)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 0.9
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="NightLight" type="Node3D" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Spot" type="SpotLight3D" parent="NightLight"]
+transform = Transform3D(0.9692, -0.1882, 0.1591, 0.0000, 0.6457, 0.7636, -0.2464, -0.7401, 0.6258, 1.5000, 8.0000, 5.5000)
+light_color = Color(1, 0.86, 0.6, 1)
+light_energy = 9.0
+shadow_enabled = true
+spot_range = 16.0
+spot_angle = 34.0
+
+[node name="Pink" type="OmniLight3D" parent="NightLight"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, -8.2000, 2.8000, -3.0000)
+light_color = Color(1, 0.25, 0.7, 1)
+light_energy = 4.0
+omni_range = 10.0
+
+[node name="Blue" type="OmniLight3D" parent="NightLight"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 8.2000, 2.8000, -3.0000)
+light_color = Color(0.25, 0.5, 1, 1)
+light_energy = 4.0
+omni_range = 10.0
+
+[node name="DayCamera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 0.9797, 0.2004, -0.0000, -0.2004, 0.9797, 0.0000, 4.4000, 12.2000)
+environment = SubResource("day")
+current = true
+fov = 52.0
+
+[node name="NightCamera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1.0000, -0.0000, 0.0000, 0.0000, 0.9575, 0.2883, -0.0000, -0.2883, 0.9575, 0.0000, 3.2000, 8.2000)
+environment = SubResource("night")
+fov = 48.0
+
+[node name="RapPlayer" parent="." instance=ExtResource("rap")]
+unique_name_in_owner = true
+
+[node name="Ui" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="DayUi" type="MarginContainer" parent="Ui"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_bottom = 60
+
+[node name="Title" type="Label" parent="Ui/DayUi"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 0.79, 0.16, 1)
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 150
+text = "UI_GAME_TITLE"
+
+[node name="CarCards" type="HBoxContainer" parent="Ui/DayUi"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 330
+
+[node name="Card1" parent="Ui/DayUi/CarCards" instance=ExtResource("tile")]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+
+[node name="Card2" parent="Ui/DayUi/CarCards" instance=ExtResource("tile")]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+
+[node name="Card3" parent="Ui/DayUi/CarCards" instance=ExtResource("tile")]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+
+[node name="Studio" parent="Ui" instance=ExtResource("studio")]
+unique_name_in_owner = true
+visible = false
