@@ -11,7 +11,7 @@ signal hook_ended
 signal line_started(slot: int)
 
 ## Every voice file starts this long before its bar line, so a word's first consonant can come
-## early. The same as LEAD in TOOLS/build_voices.py.
+## early. Recordings have to be cut with the same lead.
 const LEAD: float = 0.2
 const HOOK_SLOT: int = 4
 const HOOK_BAR: int = 4

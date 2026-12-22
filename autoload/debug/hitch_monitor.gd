@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Debug-only frame hitch monitor, installed by the polish-pass skill.
+## Debug-only frame hitch monitor.
 ## Logs every frame slower than the hitch threshold and writes them to
 ## user://hitch_log.csv when the game closes (never mid-play, so logging can't cause hitches).
 ## F3 toggles a small FPS / frame-time overlay. Inert in release builds.

@@ -1,11 +1,14 @@
 class_name Shots
-## Where dev screenshot harnesses (tests/screenshot_*.gd) save PNGs:
-## TOOLS/SHOTS/ next to the project folder, outside the repo. Godot writes there
-## directly.
+## Where dev screenshot harnesses (tests/screenshot_*.gd) save PNGs: TOOLS/SHOTS/ next to the
+## project folder if there is a TOOLS folder, or else .godot/shots/ (never in git).
 
 
 static func dir() -> String:
-	return ProjectSettings.globalize_path("res://").path_join("../TOOLS/SHOTS").simplify_path()
+	var project: String = ProjectSettings.globalize_path("res://")
+	var tools: String = project.path_join("../TOOLS").simplify_path()
+	if DirAccess.dir_exists_absolute(tools):
+		return tools.path_join("SHOTS")
+	return project.path_join(".godot/shots")
 
 
 ## Saves `img` as SHOTS/<shot_name>.png and returns the full path.

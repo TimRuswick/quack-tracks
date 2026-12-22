@@ -8,8 +8,9 @@ extends Resource
 @export var model: PackedScene
 ## The car's main color, used for its icon and position marker.
 @export var color: Color = Color.WHITE
-## The car's name and its driver's, strings.csv keys.
+## The car's name, a strings.csv key.
 @export var name_key: String
+## The line about its driver, a strings.csv key.
 @export var driver_key: String
 
 @export_group("Speed")

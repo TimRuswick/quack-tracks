@@ -1,10 +1,10 @@
 # Quack Tracks
 
-Godot 4.8 (GL Compatibility) project. This repo is `quack-tracks/` inside the workspace
-folder `../` — read `../CLAUDE.md` first: it says where tools, screenshots, source files, docs
-and deleted files go (never in this repo), plus the Godot and git rules for this machine.
+Godot 4.8 (GL Compatibility) project. `README.md` says how to run, change and test it.
 
-- Design: `../DOCS/GAME-DESIGN.md`. Build order: `../DOCS/BUILD-ROADMAP.md`. Tasks: `../TO-DO.md`.
+- The maintainer keeps this repo inside a workspace folder that isn't public. If `../CLAUDE.md`
+  exists, read it first: it says where tools, source files, docs and deleted files go (never in
+  this repo). The design is then in `../DOCS/GAME-DESIGN.md` and the tasks in `../TO-DO.md`.
 - Folders: `assets/` (sprites/<category>/, audio/sfx|music, data, fonts, shaders, themes),
   `autoload/`, `scenes/` (screens, levels, entities, ui, effects; each scene's script beside it),
   `scripts/` (systems, components, defs), `tests/`. Folder and file names are lowercase
@@ -19,7 +19,8 @@ and deleted files go (never in this repo), plus the Godot and git rules for this
 - **Sound.** Code plays sounds by id from `assets/data/audio/sfx.json` / `music.json`, never by
   file path. A new effect gets a row (empty path until it has a sound).
 - **Tests** are scenes in `tests/` that `assert` and print `... PASSED`. Screenshot harnesses
-  save through `Shots.save(img, name)` (`tests/shots.gd`) to `../TOOLS/SHOTS/`.
+  save through `Shots.save(img, name)` (`tests/shots.gd`) to `../TOOLS/SHOTS/` if there is a
+  `../TOOLS/` folder, or else to `.godot/shots/`.
 
 ## Human-Editable Project
 
@@ -85,7 +86,6 @@ and deleted files go (never in this repo), plus the Godot and git rules for this
 - Don't break player immersion. Minimize interruptions and let the player skip non-essential things.
 - Cut waiting, keep meaningful feedback.
 - Check new features for hitches and load times before calling them done.
-- The `polish-pass` skill audits and enforces this.
 
 ## Juice
 
